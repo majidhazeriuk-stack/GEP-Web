@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GEP Nest 600 — 3D model</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #e6eddc;
+        font-family: system-ui, sans-serif;
+      }
+      canvas {
+        display: block;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      .hint {
+        position: fixed;
+        left: 16px;
+        bottom: 14px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #20221f99;
+        pointer-events: none;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <p class="hint">Drag to rotate · scroll to zoom</p>
+    <script type="module">
+      import * as THREE from "three";
+      import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+      import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xe6eddc);
+
+      const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.01, 100);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8578, 2.2));
+      const key = new THREE.DirectionalLight(0xffffff, 2.2);
+      key.position.set(1.6, 2.4, 3);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xffffff, 0.8);
+      fill.position.set(-2.2, 0.6, 1.4);
+      scene.add(fill);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.minPolarAngle = Math.PI * 0.15;
+      controls.maxPolarAngle = Math.PI * 0.85;
+
+      const params = new URLSearchParams(location.search);
+      const MODEL = params.get("model") ?? "solar-kiosk.glb";
+
+      /** Distance at which a box of the given size exactly fills the frustum. */
+      function fitDistance(size, margin = 1.12) {
+        const halfV = THREE.MathUtils.degToRad(camera.fov / 2);
+        const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
+        return (
+          Math.max(size.y / 2 / Math.tan(halfV), size.x / 2 / Math.tan(halfH)) *
+          margin
+        );
+      }
+
+      new GLTFLoader().load(`/models/${MODEL}`, gltf => {
+        const model = gltf.scene;
+        scene.add(model);
+
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const distance = fitDistance(size);
+
+        controls.target.copy(center);
+        camera.position.set(
+          center.x + distance * 0.34,
+          center.y + distance * 0.1,
+          center.z + distance * 0.94
+        );
+        controls.update();
+        window.__framed = { size: size.toArray(), center: center.toArray(), distance };
+      });
+
+      addEventListener("resize", () => {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(innerWidth, innerHeight);
+      });
+
+      renderer.setAnimationLoop(() => {
+        controls.update();
+        renderer.render(scene, camera);
+      });
+    </script>
+  </body>
+</html>

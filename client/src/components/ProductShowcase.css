@@ -1,0 +1,613 @@
+:is(.sales-home, .sales-applications) .hero-product-stage.product-showcase {
+  overflow: hidden;
+  perspective: 1200px;
+  isolation: isolate;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hint {
+  position: absolute;
+  top: 29px;
+  right: 30px;
+  z-index: 8;
+  color: #777a6e;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__scroll-layer {
+  position: absolute;
+  inset: 45px 25px 60px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__tilt-layer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__product-wrap {
+  position: relative;
+  display: flex;
+  height: 100%;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__product-control {
+  position: relative;
+  z-index: 2;
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 18px;
+  transform-style: preserve-3d;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__product-control::after {
+  position: absolute;
+  inset: 7% 8%;
+  border: 1px solid transparent;
+  border-radius: 32%;
+  content: "";
+  pointer-events: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__product-control:focus-visible::after {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgb(var(--green-rgb) / 0.35);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__image {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(16px 23px 15px #272c3026);
+}
+
+/* The 3D stage: the cutout stays in the grid as an invisible sizer so the
+   surrounding layout keeps exactly the box it had before, and doubles as the
+   loading/fallback image until WebGL is ready. */
+.product-model3d {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  max-width: 100%;
+}
+
+.product-model3d > * {
+  grid-area: 1 / 1;
+}
+
+.product-model3d__fallback {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.product-model3d.is-ready .product-model3d__fallback {
+  opacity: 0;
+}
+
+.product-model3d.has-failed .product-model3d__fallback {
+  opacity: 1;
+}
+
+.product-model3d__canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.5s ease;
+  touch-action: pan-y;
+}
+
+.product-model3d.is-ready .product-model3d__canvas {
+  opacity: 1;
+}
+
+.product-model3d__canvas:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-model3d__fallback,
+  .product-model3d__canvas {
+    transition-duration: 0s;
+  }
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: min(70%, 285px);
+  aspect-ratio: 1;
+  border: 2px solid #fff9;
+  border-radius: 50%;
+  background: rgb(var(--green-rgb) / 0.07);
+  pointer-events: none;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hotspot {
+  position: absolute;
+  z-index: 7;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  place-items: center;
+  color: var(--green);
+  background: #fffdf6;
+  border: 1px solid #ffffffd9;
+  border-radius: 50%;
+  box-shadow: 0 5px 14px #252a1d2e;
+  transition:
+    transform 0.22s var(--motion-ease),
+    background 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hotspot:hover {
+  color: #fffdf6;
+  background: var(--green);
+  transform: translateY(-2px) scale(1.06);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hotspot.is-active {
+  color: #fffdf6;
+  background: var(--green);
+  box-shadow:
+    0 0 0 4px rgb(var(--green-rgb) / 0.32),
+    0 7px 16px #252a1d39;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hotspot:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hotspot--screen {
+  left: 63%;
+  top: 34%;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hotspot--charging {
+  left: 64%;
+  top: 55%;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hotspot--solar {
+  left: 69%;
+  top: 16%;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__callout {
+  z-index: 8;
+  text-align: left;
+  cursor: pointer;
+  color: var(--green);
+  transition:
+    transform 0.25s var(--motion-ease),
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__callout:hover {
+  background: #fffef9;
+  box-shadow: 0 12px 24px #1d241421;
+  transform: translateY(-3px);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__callout
+  svg {
+  color: var(--green);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__callout[aria-expanded="true"] {
+  box-shadow:
+    0 0 0 3px rgb(var(--green-rgb) / 0.27),
+    0 12px 24px #1d241421;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__callout:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__selected-glow {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  z-index: 3;
+  width: 315px;
+  height: 315px;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 8px rgb(var(--green-rgb) / 0.09),
+    0 0 32px rgb(var(--green-rgb) / 0.2);
+  pointer-events: none;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__detail-panel {
+  position: absolute;
+  right: 18px;
+  bottom: 70px;
+  left: 18px;
+  z-index: 11;
+  display: flex;
+  min-height: 72px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 11px 14px;
+  color: var(--green);
+  background: #fffdf6ed;
+  border: 1px solid #ffffffc7;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px #1d241426;
+  backdrop-filter: blur(10px);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__detail-panel
+  > div {
+  min-width: 0;
+  padding-left: 25px;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__detail-icon {
+  position: absolute;
+  left: 14px;
+  top: 15px;
+  color: var(--green);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__detail-panel
+  h3 {
+  margin: 0 0 3px;
+  font: 600 14px/1.15 var(--heading-font);
+  letter-spacing: -0.25px;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__detail-panel
+  p {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 460px;
+  color: #666a5c;
+  font-size: 12px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__close {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  padding: 0;
+  place-items: center;
+  color: #55594e;
+  background: #ebe9df;
+  border-radius: 50%;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s var(--motion-ease);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__close:hover {
+  color: #fffdf6;
+  background: var(--green);
+  transform: rotate(7deg);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__close:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__stage-bottom {
+  z-index: 12;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__instruction {
+  color: #777a6e;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__demo-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0;
+  color: var(--green);
+  background: transparent;
+  transition:
+    color 0.2s ease,
+    transform 0.2s var(--motion-ease);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__demo-button:hover {
+  color: var(--green);
+  transform: translateY(-1px);
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__demo-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+/* The homepage stage expands independently from the narrower applications view. */
+@media (min-width: 768px) {
+  .sales-home
+    .hero-product-stage.product-showcase
+    .product-showcase__scroll-layer {
+    inset: 60px 40px 90px;
+  }
+
+  .sales-home .hero-product-stage.product-showcase .stage-disc {
+    width: clamp(420px, 49vw, 700px);
+    height: clamp(420px, 49vw, 700px);
+  }
+
+  .sales-home .hero-product-stage.product-showcase .stage-number {
+    top: clamp(76px, 7vw, 110px);
+    font-size: clamp(260px, 24vw, 380px);
+  }
+
+  .sales-home
+    .hero-product-stage.product-showcase
+    .product-showcase__selected-glow {
+    width: clamp(360px, 40vw, 570px);
+    height: clamp(360px, 40vw, 570px);
+  }
+}
+
+.product-showcase__live-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__hint {
+    top: 24px;
+    right: 22px;
+    font-size: 7px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__scroll-layer {
+    inset: 42px 18px 55px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__hotspot {
+    width: 26px;
+    height: 26px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__selected-glow {
+    width: 240px;
+    height: 240px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__detail-panel {
+    min-height: 66px;
+    padding: 10px 10px 9px 12px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__detail-panel
+    > div {
+    padding-left: 22px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__detail-icon {
+    left: 12px;
+    top: 12px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__detail-panel
+    h3 {
+    font-size: 12px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__detail-panel
+    p {
+    font-size: 11px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__close {
+    width: 24px;
+    height: 24px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__instruction {
+    max-width: 48%;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__hotspot,
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__callout,
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__close,
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__demo-button,
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__product-control::after {
+    transition-duration: 0s;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__hotspot:hover,
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__callout:hover,
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__close:hover,
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__demo-button:hover {
+    transform: none;
+  }
+}
+
+/* Give the expanded details room without covering floating labels. */
+.sales-home
+  .hero-product-stage.product-showcase
+  .product-showcase__detail-panel
+  p {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+.sales-home .hero-product-stage.product-showcase .callout-battery {
+  transition:
+    bottom 0.25s var(--motion-ease),
+    transform 0.25s var(--motion-ease),
+    box-shadow 0.25s ease;
+}
+.sales-home
+  .hero-product-stage.product-showcase.has-feature-details
+  .callout-battery {
+  bottom: 185px;
+}
+@media (max-width: 767px) {
+  .sales-home .hero-product-stage.product-showcase .callout-solar {
+    top: 88px;
+  }
+  .sales-home
+    .hero-product-stage.product-showcase.has-feature-details
+    .callout-battery {
+    bottom: 195px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sales-home .hero-product-stage.product-showcase .callout-battery {
+    transition: none;
+  }
+}

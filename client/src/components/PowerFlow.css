@@ -1,0 +1,190 @@
+/* "Follow the energy" — three-node diagram with marching-dash connectors. */
+.power-flow {
+  padding-top: clamp(84px, 9vw, 132px);
+  padding-bottom: clamp(84px, 9vw, 132px);
+}
+
+.power-flow__diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(70px, 0.5fr) minmax(0, 1.5fr) minmax(
+      70px,
+      0.5fr
+    ) minmax(0, 1fr);
+  align-items: center;
+  margin-top: clamp(38px, 5vw, 62px);
+}
+
+.power-flow__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 26px 24px 24px;
+  border: 1px solid #d8d6cc;
+  border-radius: 20px;
+  background: #f7f6f1;
+}
+
+.power-flow__node .sales-mono {
+  color: var(--muted-ink);
+}
+
+.power-flow__node strong {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font: 600 clamp(30px, 3.4vw, 42px) / 1 var(--heading-font);
+  letter-spacing: -1.4px;
+  color: var(--ink);
+}
+
+.power-flow__node strong small {
+  font-size: 0.42em;
+  letter-spacing: 0.4px;
+  color: var(--green);
+}
+
+.power-flow__node p {
+  margin: 0;
+  max-width: 26ch;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted-ink);
+}
+
+.power-flow__glyph {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 5px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+/* The product is the centrepiece, so it gets the room and the drama. */
+.power-flow__node--core {
+  align-items: center;
+  padding-top: 34px;
+  text-align: center;
+  border-color: transparent;
+  background: var(--green-soft);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.power-flow__node--core p {
+  max-width: 30ch;
+}
+
+.power-flow__core-tag {
+  margin-top: 14px;
+  color: #5f6b57;
+}
+
+.power-flow__product {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 330px);
+  height: auto;
+  filter: drop-shadow(10px 16px 18px #20221f2e);
+}
+
+.power-flow__orbit {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 74%;
+  aspect-ratio: 1;
+  border: 1px dashed #a8bb98;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: power-orbit-spin 38s linear infinite;
+  z-index: 0;
+}
+
+@keyframes power-orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Marching dashes make the energy direction obvious without any scrolling. */
+.power-flow__link {
+  height: 2px;
+  margin: 0 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--green) 0 9px,
+    transparent 9px 21px
+  );
+  background-size: 21px 100%;
+  animation: power-flow-dash 1.15s linear infinite;
+  opacity: 0.75;
+}
+
+.power-flow__link:last-of-type {
+  animation-delay: -0.55s;
+}
+
+.power-flow__note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  font: 10px/1.7 var(--mono-font);
+  color: #76786e;
+}
+
+.power-flow__note svg {
+  flex: none;
+  color: var(--green);
+}
+
+@keyframes power-flow-dash {
+  to {
+    background-position: 21px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .power-flow__diagram {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .power-flow__link {
+    width: 2px;
+    height: 42px;
+    margin: 0 auto;
+    background-image: repeating-linear-gradient(
+      180deg,
+      var(--green) 0 9px,
+      transparent 9px 21px
+    );
+    background-size: 100% 21px;
+    animation-name: power-flow-dash-vertical;
+  }
+
+  .power-flow__node p {
+    max-width: 42ch;
+  }
+
+  .power-flow__product {
+    width: min(100%, 260px);
+  }
+}
+
+@keyframes power-flow-dash-vertical {
+  to {
+    background-position: 0 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .power-flow__link,
+  .power-flow__orbit {
+    animation: none;
+  }
+}

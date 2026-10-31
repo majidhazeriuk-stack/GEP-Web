@@ -1,0 +1,10 @@
+.product-showcase__wobble-layer {
+  display: flex;
+  width: fit-content;
+  height: 100%;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 70%;
+  transform-style: preserve-3d;
+}
