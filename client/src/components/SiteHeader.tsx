@@ -60,12 +60,33 @@ const entries = [
     keywords: "catalogue collection solar stations",
   },
 ];
-const links = [
-  { label: "Nest 600", href: "/gep-nest-600" },
+type NavLink = {
+  label: string;
+  href: string;
+  /** Extra routes that should highlight this entry. */
+  matchPrefixes?: readonly string[];
+};
+
+const links: NavLink[] = [
+  { label: "Nest 600", href: "/gep-nest-600", matchPrefixes: ["/product/"] },
   { label: "Use cases", href: "/applications" },
+  {
+    label: "Future",
+    href: "/future-plans",
+    matchPrefixes: [
+      "/e-bike-and-scooter-sharing",
+      "/gep-nest-3600",
+      "/hybrid-contra-rotating-propeller-enigne",
+    ],
+  },
   { label: "Our story", href: "/about-us" },
   { label: "Support", href: "/contact" },
 ];
+
+function isActiveLink(link: NavLink, location: string): boolean {
+  if (location === link.href) return true;
+  return link.matchPrefixes?.some(prefix => location.startsWith(prefix)) ?? false;
+}
 
 export default function SiteHeader(_props: { logo: string }) {
   const [location] = useLocation();
@@ -154,13 +175,7 @@ export default function SiteHeader(_props: { logo: string }) {
             <Link
               key={link.href}
               href={link.href}
-              aria-current={
-                location === link.href ||
-                (link.href === "/gep-nest-600" &&
-                  location.startsWith("/product/"))
-                  ? "page"
-                  : undefined
-              }
+              aria-current={isActiveLink(link, location) ? "page" : undefined}
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
