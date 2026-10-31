@@ -1,0 +1,3 @@
+# Cloudflare Pages / Netlify: serve index.html for every in-app route so deep
+# links and refreshes resolve through the client-side router instead of 404ing.
+/*  /index.html  200
