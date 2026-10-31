@@ -118,3 +118,27 @@ See `client/public/images/CREDITS.md` for licences.
 `pnpm build` produces a static `dist/` folder that can be served by any web
 server. Configure a rewrite of unknown paths to `index.html` so client-side
 routes resolve on direct navigation.
+
+### GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes the site on every push to
+`main`. To enable it:
+
+1. Push the repository to GitHub.
+2. Repo **Settings → Pages → Source: GitHub Actions**.
+3. Push to `main` (or run the workflow manually).
+
+The site is served from `https://<user>.github.io/<repo>/`. The workflow passes
+that prefix to Vite as `VITE_BASE`, and the app applies it to both wouter routes
+(`Router base`) and runtime asset URLs (`publicUrl` in
+`client/src/lib/publicUrl.ts`). A repository named `<user>.github.io` is served
+from the root instead and needs no prefix — the workflow detects this.
+
+GitHub Pages has no SPA fallback, so the workflow also copies `index.html` to
+`404.html` and adds `.nojekyll`.
+
+To reproduce a project-site build locally:
+
+```bash
+VITE_BASE=/gepenergy/ pnpm build && cp dist/index.html dist/404.html
+```
