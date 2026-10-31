@@ -116,35 +116,29 @@ See `client/public/images/CREDITS.md` for licences.
 ## Deployment
 
 `pnpm build` produces a static `dist/` folder that can be served by any web
-server. Configure a rewrite of unknown paths to `index.html` so client-side
-routes resolve on direct navigation — `client/public/_redirects` already does
-this for Cloudflare Pages and Netlify.
+server. Client-side routes need a fallback to `index.html`, otherwise a deep
+link 404s on refresh.
 
-### Cloudflare Pages
+### Cloudflare (Workers static assets)
 
-1. **Workers & Pages → Create → Pages → Connect to Git**, pick the repository.
-2. Build settings:
+`wrangler.jsonc` points the Worker at `./dist` and sets
+`not_found_handling: "single-page-application"`, which is what serves
+`index.html` for unknown paths.
 
-   | Setting | Value |
-   |---|---|
-   | Framework preset | None (or Vite) |
-   | Build command | `pnpm build` |
-   | Build output directory | `dist` |
+1. **Workers & Pages → Create → Connect to Git**, pick the repository.
+2. Build command `pnpm build`, output directory `dist`.
+3. Env vars `NODE_VERSION=22`, `PNPM_VERSION=10.18.0`.
 
-3. Environment variables:
+The site deploys to `https://<worker>.workers.dev` and redeploys on every push
+to `main`. No base path is needed because it is served from the domain root.
 
-   | Name | Value |
-   |---|---|
-   | `NODE_VERSION` | `22` |
-   | `PNPM_VERSION` | `10.18.0` |
+> Do **not** add a `_redirects` file with `/* /index.html 200`. Cloudflare
+> rejects it as an infinite loop (`code: 100324`) and the deploy fails.
 
-The site deploys to `https://<project>.pages.dev`. Every push to `main`
-rebuilds it. No base path is needed because Pages serves from the domain root.
+### Netlify
 
-### Other hosts
-
-- **Netlify** — build `pnpm build`, publish `dist`; `_redirects` is picked up.
-- **Any static server** — serve `dist/` and fall back to `index.html`.
+Build `pnpm build`, publish `dist`, and add a `_redirects` file containing
+`/*  /index.html  200` (Netlify accepts this form; Cloudflare does not).
 
 ### GitHub Pages (optional)
 
