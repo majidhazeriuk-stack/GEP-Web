@@ -119,26 +119,29 @@ See `client/public/images/CREDITS.md` for licences.
 server. Client-side routes need a fallback to `index.html`, otherwise a deep
 link 404s on refresh.
 
-### Cloudflare (Workers static assets)
+### Netlify (current host)
 
-`wrangler.jsonc` points the Worker at `./dist` and sets
-`not_found_handling: "single-page-application"`, which is what serves
-`index.html` for unknown paths.
+`netlify.toml` holds everything the build needs — command, publish directory,
+Node/pnpm versions, the SPA fallback (`/*` → `/index.html`, status 200) and cache
+headers — so the dashboard needs no manual configuration beyond connecting the
+repository.
 
-1. **Workers & Pages → Create → Connect to Git**, pick the repository.
-2. Build command `pnpm build`, output directory `dist`.
-3. Env vars `NODE_VERSION=22`, `PNPM_VERSION=10.18.0`.
+1. **Add new site → Import an existing project**, pick the repository.
+2. Accept the detected settings (`pnpm build`, `dist`) and deploy.
+3. **Domain management → Add a domain**, then choose **external DNS**. Create the
+   records Netlify shows at the registrar (`A` for the apex, `CNAME` for `www`).
 
-The site deploys to `https://<worker>.workers.dev` and redeploys on every push
-to `main`. No base path is needed because it is served from the domain root.
+The site redeploys on every push to `main`. No base path is needed because it is
+served from the domain root.
 
-> Do **not** add a `_redirects` file with `/* /index.html 200`. Cloudflare
-> rejects it as an infinite loop (`code: 100324`) and the deploy fails.
+> Only the web records may change. `MX`, `SPF`/`DMARC` `TXT` records and the
+> `autodiscover` CNAME carry the company's Microsoft 365 email — leave them
+> untouched.
 
-### Netlify
+### Docker
 
-Build `pnpm build`, publish `dist`, and add a `_redirects` file containing
-`/*  /index.html  200` (Netlify accepts this form; Cloudflare does not).
+`docker build -t gep .` then `docker run -p 3000:3000 gep` serves the built site
+through `scripts/serve.mjs`, which includes the SPA fallback.
 
 ### GitHub Pages (optional)
 
