@@ -42,10 +42,16 @@ const entries = [
     keywords: "ebike e-bike scooter mobility",
   },
   {
+    title: "GEP Nest 1200",
+    description: "Towable off-grid energy platform, in development.",
+    href: "/gep-nest-1200",
+    keywords: "product nest1200 trailer solar tracking battery",
+  },
+  {
     title: "GEP Nest 3600",
-    description: "The next portable solar hub concept.",
+    description: "Off-grid solar energy shelter, in development.",
     href: "/gep-nest-3600",
-    keywords: "nest3600 ev charging future",
+    keywords: "nest3600 shelter ev charging lithium",
   },
   {
     title: "Hybrid aviation",
@@ -69,13 +75,14 @@ type NavLink = {
 
 const links: NavLink[] = [
   { label: "Nest 600", href: "/gep-nest-600", matchPrefixes: ["/product/"] },
+  { label: "Nest 1200", href: "/gep-nest-1200" },
+  { label: "Nest 3600", href: "/gep-nest-3600" },
   { label: "Use cases", href: "/applications" },
   {
     label: "Future",
     href: "/future-plans",
     matchPrefixes: [
       "/e-bike-and-scooter-sharing",
-      "/gep-nest-3600",
       "/hybrid-contra-rotating-propeller-enigne",
     ],
   },

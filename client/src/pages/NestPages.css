@@ -1,0 +1,105 @@
+/* Key statistics row for the in-development Nest products. */
+.nest-page__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 46px 0 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.nest-page__stats > div {
+  background: var(--card);
+  padding: 22px 24px;
+}
+
+.nest-page__stats dt {
+  font: 11px/1.4 var(--mono-font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-ink);
+}
+
+.nest-page__stats dd {
+  margin: 10px 0 0;
+  font: 600 30px/1 var(--heading-font);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Technical data table. */
+.nest-page__specs-block {
+  margin-top: 72px;
+}
+
+.nest-page__specs-block h2 {
+  margin: 10px 0 0;
+  font: 500 30px/1.15 var(--heading-font);
+  letter-spacing: -0.02em;
+}
+
+.nest-page__specs {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.nest-page__specs th,
+.nest-page__specs td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.nest-page__specs th {
+  width: 40%;
+  font: 600 11px/1.6 var(--mono-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-ink);
+}
+
+.nest-page__specs td {
+  color: var(--ink);
+}
+
+/* Application chips. */
+.nest-page__apps {
+  margin-top: 64px;
+}
+
+.nest-page__apps ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nest-page__apps li {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .nest-page__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .nest-page__stats dd {
+    font-size: 26px;
+  }
+
+  .nest-page__specs th {
+    width: 45%;
+  }
+}

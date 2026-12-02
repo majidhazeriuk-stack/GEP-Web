@@ -18,9 +18,9 @@ import {
 import {
   FuturePlansPage,
   MobilityPage,
-  Nest3600Page,
   AviationPage,
 } from "./pages/FuturePages";
+import { Nest1200Page, Nest3600Page } from "./pages/NestPages";
 import NotFound from "@/pages/NotFound";
 import { assets } from "@/lib/assets";
 import "./pages/InnerPages.css";
@@ -33,6 +33,7 @@ const titles: Record<string, string> = {
   "/future-plans": "Future plans",
   "/e-bike-and-scooter-sharing": "E-bike and scooter sharing",
   "/gep-nest-3600": "GEP Nest 3600",
+  "/gep-nest-1200": "GEP Nest 1200",
   "/hybrid-contra-rotating-propeller-enigne":
     "Hybrid contra-rotating propeller engine",
   "/about-us": "About us",
@@ -90,6 +91,7 @@ export default function App() {
                   path="/e-bike-and-scooter-sharing"
                   component={MobilityPage}
                 />
+                <Route path="/gep-nest-1200" component={Nest1200Page} />
                 <Route path="/gep-nest-3600" component={Nest3600Page} />
                 <Route
                   path="/hybrid-contra-rotating-propeller-enigne"

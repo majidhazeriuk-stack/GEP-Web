@@ -1,4 +1,11 @@
-import { ArrowLeft, ArrowUpRight, Bike, Plane, Sun } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BatteryCharging,
+  Bike,
+  Plane,
+  Sun,
+} from "lucide-react";
 import { Link } from "wouter";
 import PageHero from "@/components/PageHero";
 import ImageGallery from "@/components/ImageGallery";
@@ -37,18 +44,28 @@ const futurePlans = [
     Icon: Bike,
   },
   {
-    href: "/gep-nest-3600",
+    href: "/gep-nest-1200",
     number: "02",
+    title: "GEP Nest 1200",
+    description:
+      "A towable off-grid energy platform with a tracking 1.2 kWp array and 4 kWh of storage, built to move between sites.",
+    image: pageAssets.nest1200[0],
+    alt: "GEP Nest 1200 mobile off-grid energy platform",
+    Icon: BatteryCharging,
+  },
+  {
+    href: "/gep-nest-3600",
+    number: "03",
     title: "GEP Nest 3600",
     description:
-      "A future portable solar hub intended to make flexible energy and EV charging easier to deploy.",
+      "An off-grid solar energy shelter: a 3.6 kWp array unfolding over a powered working space with 10 kWh of storage.",
     image: pageAssets.nest3600[0],
-    alt: "GEP Nest 3600 portable solar hub concept",
+    alt: "GEP Nest 3600 off-grid solar energy shelter",
     Icon: Sun,
   },
   {
     href: "/hybrid-contra-rotating-propeller-enigne",
-    number: "03",
+    number: "04",
     title: "Hybrid contra-rotating propeller engine",
     description:
       "A future aviation concept investigating hybrid power and contra-rotating propulsion.",
@@ -273,35 +290,6 @@ export function MobilityPage() {
         {
           href: "https://gepinnovation.com/wp-content/uploads/2026/01/Docked_Ebike_Pitch_Deck.pdf",
           label: "View the original Docked E-Bike pitch deck (PDF)",
-        },
-      ]}
-    />
-  );
-}
-
-export function Nest3600Page() {
-  return (
-    <DetailPage
-      title="GEP Nest 3600"
-      intro="A future portable solar hub for flexible power, EV charging and home use."
-      images={pageAssets.nest3600}
-      imageAlt="GEP Nest 3600 concept imagery"
-      paragraphs={[
-        "GEP Nest 3600 is a future portable solar hub concept for situations where power needs to go where it is needed. It is being explored for flexible EV charging and home use, with the goal of offering a solar-led energy point that can be brought to a site rather than permanently installed there.",
-        "The concept is designed to fold into a box-like unit that can be moved by trolley or car, then deployed rapidly when required. This approach could support temporary, changing or hard-to-reach settings without relying on fixed installation. Development is ongoing, and no capacity or performance specifications have been announced beyond the GEP Nest 3600 name.",
-      ]}
-      features={[
-        {
-          title: "Portable solar hub",
-          text: "A future solar-led energy point intended for flexible EV charging and home use.",
-        },
-        {
-          title: "Folds for transport",
-          text: "The concept is designed to fold into a compact box-like form for movement by trolley or car.",
-        },
-        {
-          title: "Rapid deployment",
-          text: "It is intended for sites where fixed installation is not the right fit.",
         },
       ]}
     />

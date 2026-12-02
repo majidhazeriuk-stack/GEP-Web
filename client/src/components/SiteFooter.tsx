@@ -39,6 +39,7 @@ export default function SiteFooter() {
               <span className="sales-mono">WHAT’S NEXT</span>
               <Link href="/future-plans">Future projects</Link>
               <Link href="/e-bike-and-scooter-sharing">E-bike sharing</Link>
+              <Link href="/gep-nest-1200">GEP Nest 1200</Link>
               <Link href="/gep-nest-3600">GEP Nest 3600</Link>
               <Link href="/hybrid-contra-rotating-propeller-enigne">
                 Hybrid aviation
