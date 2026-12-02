@@ -9,9 +9,9 @@ Everything needed to run, deploy and hand this site over.
 | Domain `gepinnovation.co.uk` | GoDaddy | Client | Also holds Microsoft 365 mail records — **never edit those** |
 | DNS | GoDaddy | Client | External DNS; only two records point at the site |
 | Source code | GitHub `majidhazeriuk-stack/GEP-Web` | Client | Mirror of the developer repo, pushed automatically |
-| Build source | GitHub `KelvinBenny/Gepinnovation` | Developer | Private; connected to Netlify |
-| Hosting | Netlify project `Gepinnovation` | Developer | `gepinnovation.netlify.app` |
-| HTTPS | Netlify (Let's Encrypt) | — | Auto-issued and auto-renewed |
+| Build source | GitHub `KelvinBenny/Gepinnovation` | Developer | Private; the developer's working copy |
+| Hosting | GoDaddy cPanel (the `.com` hosting plan) | Client | Built files uploaded to `public_html` |
+| HTTPS | cPanel AutoSSL | — | Auto-issued and auto-renewed |
 | Email | Microsoft 365 | Client | Independent of this site |
 
 `git push` publishes to **both** GitHub repos (the `origin` remote has two push URLs).
@@ -20,15 +20,17 @@ Everything needed to run, deploy and hand this site over.
 
 ```mermaid
 flowchart LR
-    A[git push] --> B[GitHub]
-    B --> C[Netlify build<br/>pnpm build]
-    C --> D[dist/ on Netlify CDN]
-    D --> E[gepinnovation.co.uk]
+    A[pnpm build] --> B[dist/]
+    B --> C[upload to cPanel<br/>public_html]
+    C --> D[gepinnovation.co.uk]
 ```
 
-- **Build command:** `pnpm build` · **Publish directory:** `dist` (from `netlify.toml`)
-- **Node 22**, **pnpm 10.18.0** (pinned in `netlify.toml` and `packageManager`)
-- Every push to `main` deploys; pull requests get deploy previews.
+1. `pnpm build` (Node 22, pnpm 10.18.0)
+2. Copy the **contents of `dist/`** plus `deploy/apache/.htaccess` into the
+   document root of the site.
+3. The `.htaccess` supplies the SPA fallback and long-lived caching.
+
+Nothing is compiled on the server — Apache serves the files exactly as built.
 
 ## Local development
 
@@ -43,12 +45,12 @@ A dependency-free preview of the built site: `pnpm build && python3 serve_local.
 
 ## DNS at GoDaddy
 
-Only these records point at Netlify:
+Only these records point at the web host:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| `A` | `@` | `75.2.60.5` |
-| `CNAME` | `www` | `gepinnovation.netlify.app` |
+| `A` | `@` | the hosting IP shown in cPanel (e.g. `132.148.102.70`, same as `.com`) |
+| `CNAME` | `www` | `gepinnovation.co.uk` |
 
 Everything else must stay as it is, in particular:
 
@@ -63,56 +65,46 @@ Everything else must stay as it is, in particular:
 
 Changing any of those breaks the client's company email.
 
-**Rollback:** restore the `A @` record to the old GoDaddy parking IPs and `www` to
-`gepinnovation.co.uk`. Mail records are never touched, so email is unaffected
-throughout.
+**Rollback:** point `A @` back at `75.2.60.5` and `CNAME www` at
+`gepinnovation.netlify.app`. Mail records are never touched, so email is
+unaffected throughout.
 
 ## Handover to the client
 
-The site currently lives in the developer's Netlify account. To move it:
+Nothing to transfer: the domain, DNS and hosting are already in the client's
+GoDaddy account. What he needs is access for the developer and a short
+walkthrough of the upload step.
 
-1. Client signs up at <https://app.netlify.com> using `majid@gepinnovation.co.uk` (free plan).
-2. **Add new project → Import an existing project → GitHub → `GEP-Web`** (he owns it,
-   so he can authorise the Netlify GitHub App himself).
-3. Confirm the detected settings: `pnpm build`, publish `dist`.
-4. In his project: **Domain management → Add a domain → `gepinnovation.co.uk`**
-   (external DNS), then add `www.gepinnovation.co.uk` too and set the primary.
-5. Update the `www` **CNAME** at GoDaddy to his project's `*.netlify.app` address.
-   The apex `A` record (`75.2.60.5`) stays the same.
-6. Wait for the certificate to provision, verify HTTPS and a deep link.
-7. Remove the domain / delete the project in the developer account.
-
-### Why not "Transfer project"?
-
-Netlify only allows transferring to a team where the developer is already a member,
-and extra members are a paid feature on the Free plan. Re-importing the repo is
-free and loses nothing: the site holds no forms, functions or environment
-variables — all configuration is in `netlify.toml`.
+1. **GoDaddy → Account Settings → Delegate Access** — invite the developer's
+   email with Domains + Hosting access. Avoid sharing the account password.
+2. Repositories: `GEP-Web` is his; the developer repo stays private.
+3. Document the deploy loop: `pnpm build` → cPanel File Manager → upload the zip
+   → extract into `public_html`.
 
 ## Costs
 
 | Item | Cost |
 | --- | --- |
-| Netlify hosting | Free (100 GB bandwidth / month) |
-| HTTPS certificate | Free |
+| Hosting | Already paid by the client (shared with the `.com` site) |
+| HTTPS certificate | Free (cPanel AutoSSL) |
 | Domain + Microsoft 365 | Paid by the client |
 
-The **free tier injects a "Powered by Netlify" badge** into the page. It is not
-part of the code and cannot be switched off; removing it requires a paid plan
-(Personal or Pro).
+No hosting badge, no per-seat fee and no additional accounts.
 
 ## Troubleshooting
 
 | Symptom | Cause / fix |
 | --- | --- |
-| `401 Unauthorized` + "Login Redirect" | Project is private — publish it / disable Edge Access |
-| `SSL: no alternative certificate subject name matches` | Certificate not issued yet — publish the site, then *Domain management → HTTPS → Verify DNS* |
-| Deep links 404 | `netlify.toml` redirect missing from the deployed commit |
-| Build fails on `pnpm install` | Lockfile out of date — run `pnpm install` locally and commit `pnpm-lock.yaml` |
-| Site still shows the old build | Netlify build failed; check the deploy log, or redeploy the last good commit |
+| Deep links 404 | `.htaccess` missing from the document root, or `AllowOverride` disabled |
+| Files land in the wrong place | Upload into the **document root of `.co.uk`**, not a subfolder of the `.com` WordPress site |
+| `500 Internal Server Error` after upload | `.htaccess` syntax error or `mod_rewrite` unavailable — delete the file to restore |
+| No padlock on `.co.uk` | cPanel → **SSL/TLS Status → Run AutoSSL** once the domain is added |
+| Old version still showing | Browser cache — hashed bundles change every build, so hard-refresh |
+| Site feels slow / no CDN | Expected on shared hosting; move to Cloudflare or GitHub Pages if it matters |
 
-## Retired
+## Retired hosts
 
-- **Cloudflare Workers** (`gepinnovation.kelvinbenny14.workers.dev`) — previous host.
-  `wrangler.jsonc` was removed in commit `ee70d00`. Delete the Worker in the
-  Cloudflare dashboard.
+- **Cloudflare Workers** (`gepinnovation.kelvinbenny14.workers.dev`) — `wrangler.jsonc`
+  removed in `ee70d00`. Delete the Worker in the Cloudflare dashboard.
+- **Netlify** (`gepinnovation.netlify.app`) — dropped for the free-tier badge and
+  paid collaborator seats. `netlify.toml` is removed with the cutover commit.

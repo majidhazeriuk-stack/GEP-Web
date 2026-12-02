@@ -10,6 +10,9 @@ dist/
 build/
 *.dist
 
+# Upload packages generated for cPanel
+*.zip
+
 # Environment variables
 .env
 .env.local

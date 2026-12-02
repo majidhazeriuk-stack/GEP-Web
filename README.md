@@ -122,20 +122,16 @@ link 404s on refresh.
 See [DEPLOY.md](./DEPLOY.md) for the live setup: accounts, DNS records, the
 deploy pipeline and the client handover steps.
 
-### Netlify (current host)
+### GoDaddy cPanel (current host)
 
-`netlify.toml` holds everything the build needs — command, publish directory,
-Node/pnpm versions, the SPA fallback (`/*` → `/index.html`, status 200) and cache
-headers — so the dashboard needs no manual configuration beyond connecting the
-repository.
+`pnpm build` produces `dist/`. Copy its **contents** plus
+`deploy/apache/.htaccess` into the site's document root (`public_html`). That
+file provides the SPA fallback — so deep links resolve to `index.html` — plus
+long-lived caching for the fingerprinted bundles.
 
-1. **Add new site → Import an existing project**, pick the repository.
-2. Accept the detected settings (`pnpm build`, `dist`) and deploy.
-3. **Domain management → Add a domain**, then choose **external DNS**. Create the
-   records Netlify shows at the registrar (`A` for the apex, `CNAME` for `www`).
-
-The site redeploys on every push to `main`. No base path is needed because it is
-served from the domain root.
+- Nothing is built on the server; upload the built files.
+- `.co.uk` must be its own document root (addon domain), not a subfolder of the
+  `.com` WordPress site, or WordPress' rewrite rules will hijack the routes.
 
 > Only the web records may change. `MX`, `SPF`/`DMARC` `TXT` records and the
 > `autodiscover` CNAME carry the company's Microsoft 365 email — leave them
