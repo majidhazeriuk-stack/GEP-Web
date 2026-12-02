@@ -139,8 +139,3 @@ Response headers come from `client/public/_headers`. Do **not** add a
 > Only the web records are managed by the Worker. `MX`, `SPF`/`DMARC` `TXT`
 > records and the `autodiscover` CNAME carry the company's Microsoft 365 email —
 > leave them untouched, and never proxy them.
-
-### Docker
-
-`docker build -t gep .` then `docker run -p 3000:3000 gep` serves the built site
-through `scripts/serve.mjs`, which includes the SPA fallback.
