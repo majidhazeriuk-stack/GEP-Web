@@ -66,8 +66,8 @@ function RouteEffects() {
 }
 
 export default function App() {
-  // Empty when deployed at the domain root, e.g. "/gepenergy" for a GitHub
-  // Pages project site. Wouter strips this prefix before matching routes.
+  // Empty when deployed at the domain root. Wouter strips this prefix before
+  // matching routes, which keeps sub-path deployments working.
   const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
 
   return (

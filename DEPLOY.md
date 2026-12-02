@@ -88,7 +88,7 @@ Mail records are never touched by deploys or rollbacks, so email is unaffected.
 ## Handover to the client
 
 Everything is free-tier, and Cloudflare accounts allow **multiple members at no
-cost** — unlike the paid seats that pushed us off Netlify.
+cost** — inviting the client into the account or project costs nothing.
 
 1. Cloudflare → **Manage Account → Members → Invite** the client's email (Super Administrator or Administrator).
 2. Optionally invite the developer into the client's own account if ownership should move entirely.
@@ -115,11 +115,3 @@ No hosting badge, no per-seat fee.
 | Certificate not issued | Custom domain was just added — wait a minute, then reload |
 | Email stopped | A mail record was proxied (orange) or deleted — restore from the table above |
 | Old version still showing | Browser cache; bundles are fingerprinted, so hard-refresh |
-
-## Retired setups
-
-- **Netlify** — free-tier badge plus paid collaborator seats. `netlify.toml` removed.
-- **Cloudflare Worker, pre-2026** — ran without `wrangler.jsonc` in the repo, so CI
-  deployed nothing. The config now lives in the repository.
-- **GoDaddy cPanel upload** — the client's plan is Managed WordPress, which cannot
-  host arbitrary static files. `deploy/apache/.htaccess` removed.

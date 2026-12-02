@@ -144,12 +144,3 @@ Response headers come from `client/public/_headers`. Do **not** add a
 
 `docker build -t gep .` then `docker run -p 3000:3000 gep` serves the built site
 through `scripts/serve.mjs`, which includes the SPA fallback.
-
-### GitHub Pages (optional)
-
-GitHub Pages needs the repository to be **public** on a free plan. If you make it
-public, add a workflow that runs `pnpm build`, sets `VITE_BASE=/<repo>/`, copies
-`dist/index.html` to `dist/404.html`, and uses `actions/deploy-pages`. The app
-already supports this: `vite.config.ts` reads `VITE_BASE`, the router applies it
-via `Router base`, and runtime asset URLs use `publicUrl` in
-`client/src/lib/publicUrl.ts`.

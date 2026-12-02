@@ -10,8 +10,8 @@ dist/
 build/
 *.dist
 
-# Upload packages generated for cPanel
-*.zip
+# Wrangler local state
+.wrangler/
 
 # Environment variables
 .env
