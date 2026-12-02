@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gepinnovation",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    // Vite writes the production build here; Workers Builds runs the build
+    // first, so the directory exists by deploy time.
+    "directory": "./dist",
+    // Serve index.html for unknown paths so the client router handles deep
+    // links. A `_redirects` catch-all is rejected by Workers as a loop.
+    "not_found_handling": "single-page-application"
+  }
+}
