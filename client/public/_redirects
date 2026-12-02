@@ -1,0 +1,4 @@
+# Cloudflare Pages SPA fallback.
+# Unknown paths are served index.html with a 200 so the client router handles
+# them (Wouter). Without this, deep links 404 on refresh.
+/*  /index.html  200
