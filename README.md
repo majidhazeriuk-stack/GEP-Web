@@ -119,6 +119,9 @@ See `client/public/images/CREDITS.md` for licences.
 server. Client-side routes need a fallback to `index.html`, otherwise a deep
 link 404s on refresh.
 
+See [DEPLOY.md](./DEPLOY.md) for the live setup: accounts, DNS records, the
+deploy pipeline and the client handover steps.
+
 ### Netlify (current host)
 
 `netlify.toml` holds everything the build needs — command, publish directory,
