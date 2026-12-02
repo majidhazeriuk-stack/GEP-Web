@@ -14,9 +14,9 @@
   --color-secondary-foreground: var(--ink);
   --color-muted: #eeece2;
   --color-muted-foreground: var(--muted-ink);
-  --color-accent: #fae8df;
+  --color-accent: #fbe9e8;
   --color-accent-foreground: var(--ink);
-  --color-destructive: #b73333;
+  --color-destructive: #af0100;
   --color-border: var(--line);
   --color-input: var(--line);
   --color-ring: var(--accent);
@@ -26,13 +26,13 @@
   --radius-xl: 20px;
 }
 :root {
-  --accent: #f75b35;
-  --green: #257349;
-  --green-bright: #b6e873;
-  --green-soft: #e6eddc;
-  --green-rgb: 37 115 73;
+  --accent: #af0100;
+  --green: #00712f;
+  --green-bright: #8fc6a0;
+  --green-soft: #e6f0e9;
+  --green-rgb: 0 113 47;
   --ink: #20221f;
-  --muted-ink: #828579;
+  --muted-ink: #6f7268;
   --background: #f7f5ef;
   --foreground: var(--ink);
   --card: #fffef9;
@@ -200,8 +200,16 @@ article[id] {
   color: var(--background);
   padding: 65px 0 20px;
 }
-.sales-footer .sales-brand > strong > span {
-  color: var(--green-bright);
+.sales-footer .sales-brand-chip {
+  display: inline-flex;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-radius: 10px;
+}
+.sales-footer .sales-brand-chip img {
+  display: block;
+  height: 36px;
+  width: auto;
 }
 .sales-footer-top {
   display: grid;
@@ -434,7 +442,7 @@ article[id] {
 .enquiry-check {
   width: 45px;
   height: 45px;
-  background: #f75b351a;
+  background: #af01001a;
   color: var(--accent);
   border-radius: 50%;
   display: grid;

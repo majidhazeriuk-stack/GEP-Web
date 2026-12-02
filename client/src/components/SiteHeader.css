@@ -3,7 +3,7 @@
   top: 0;
   inset-inline: 0;
   z-index: 50;
-  background: #f7f5eff2;
+  background: #ffffff;
   backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
   transition:
@@ -26,21 +26,10 @@
   align-items: center;
   gap: 10px;
 }
-.sales-brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: var(--green-bright);
-  color: var(--ink);
-  border-radius: 9px;
-}
-.sales-brand > strong {
-  font: 700 31px/1 var(--heading-font);
-  letter-spacing: -1.5px;
-}
-.sales-brand > strong > span {
-  color: var(--green);
+.sales-brand-logo {
+  display: block;
+  height: 42px;
+  width: auto;
 }
 .sales-brand > small {
   font: 7px/1.5 var(--mono-font);

@@ -13,6 +13,10 @@ build/
 # Wrangler local state
 .wrangler/
 
+# Raw client-supplied material (logos, photos) — processed copies live in
+# client/public/images
+changes/
+
 # Environment variables
 .env
 .env.local

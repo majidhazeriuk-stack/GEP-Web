@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { ArrowUp, Zap } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { assets } from "@/lib/assets";
 import { useQuote } from "@/components/QuoteProvider";
 
 export default function SiteFooter() {
@@ -9,13 +10,10 @@ export default function SiteFooter() {
       <div className="sales-wrap">
         <div className="sales-footer-top">
           <div>
-            <Link className="sales-brand" href="/">
-              <span className="sales-brand-mark">
-                <Zap size={21} fill="currentColor" />
+            <Link className="sales-brand" href="/" aria-label="GEP Innovation home">
+              <span className="sales-brand-chip">
+                <img src={assets.logo} alt="GEP Innovation" />
               </span>
-              <strong>
-                GEP<span>.</span>
-              </strong>
             </Link>
             <h2>
               Power that

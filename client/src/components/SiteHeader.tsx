@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { ArrowUpRight, Menu, Search, X, Zap } from "lucide-react";
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useQuote } from "@/components/QuoteProvider";
 import "./SiteHeader.css";
@@ -88,7 +88,7 @@ function isActiveLink(link: NavLink, location: string): boolean {
   return link.matchPrefixes?.some(prefix => location.startsWith(prefix)) ?? false;
 }
 
-export default function SiteHeader(_props: { logo: string }) {
+export default function SiteHeader({ logo }: { logo: string }) {
   const [location] = useLocation();
   const { openQuote } = useQuote();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -157,13 +157,8 @@ export default function SiteHeader(_props: { logo: string }) {
       className={`sales-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " menu-open" : ""}`}
     >
       <div className="sales-header-inner sales-wrap">
-        <Link href="/" className="sales-brand" aria-label="GEP home">
-          <span className="sales-brand-mark">
-            <Zap size={21} strokeWidth={2.2} fill="currentColor" />
-          </span>
-          <strong>
-            GEP<span>.</span>
-          </strong>
+        <Link href="/" className="sales-brand" aria-label="GEP Innovation home">
+          <img className="sales-brand-logo" src={logo} alt="GEP Innovation" />
           <small>POWER, ON THE MOVE.</small>
         </Link>
         <nav
