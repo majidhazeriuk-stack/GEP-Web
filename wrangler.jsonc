@@ -12,5 +12,11 @@
     // Serve index.html for unknown paths so the client router handles deep
     // links. A `_redirects` catch-all is rejected by Workers as a loop.
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Custom domains are managed by the Worker: Cloudflare creates the DNS
+  // records and certificates, so no A/CNAME has to be maintained by hand.
+  "routes": [
+    { "pattern": "gepinnovation.co.uk", "custom_domain": true },
+    { "pattern": "www.gepinnovation.co.uk", "custom_domain": true }
+  ]
 }

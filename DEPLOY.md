@@ -6,13 +6,13 @@ Everything needed to run, deploy and hand this site over.
 
 | Piece | Service | Owner | Notes |
 | --- | --- | --- | --- |
-| Domain `gepinnovation.co.uk` | GoDaddy | Client | Also holds Microsoft 365 mail records — **never edit those** |
-| DNS | GoDaddy | Client | External DNS; only two records point at the site |
-| Source code | GitHub `majidhazeriuk-stack/GEP-Web` | Client | Mirror of the developer repo, pushed automatically |
-| Build source | GitHub `KelvinBenny/Gepinnovation` | Developer | Private; the developer's working copy |
-| Hosting | GoDaddy cPanel (the `.com` hosting plan) | Client | Built files uploaded to `public_html` |
-| HTTPS | cPanel AutoSSL | — | Auto-issued and auto-renewed |
-| Email | Microsoft 365 | Client | Independent of this site |
+| Domain registration | GoDaddy | Client | Renewal only; no DNS is served there any more |
+| DNS | Cloudflare (`chin`/`chris.ns.cloudflare.com`) | Developer | Delegated from GoDaddy |
+| Hosting | Cloudflare Workers, static assets (`gepinnovation`) | Developer | Free, no badge |
+| HTTPS | Cloudflare (Let's Encrypt) | — | Auto-issued and auto-renewed |
+| Source code | GitHub `majidhazeriuk-stack/GEP-Web` | Client | Mirrors the developer repo |
+| Build source | GitHub `KelvinBenny/Gepinnovation` | Developer | Private |
+| Email | Microsoft 365 | Client | Records live in Cloudflare DNS, untouched by deploys |
 
 `git push` publishes to **both** GitHub repos (the `origin` remote has two push URLs).
 
@@ -21,16 +21,25 @@ Everything needed to run, deploy and hand this site over.
 ```mermaid
 flowchart LR
     A[pnpm build] --> B[dist/]
-    B --> C[upload to cPanel<br/>public_html]
-    C --> D[gepinnovation.co.uk]
+    B --> C[npx wrangler deploy]
+    C --> D[Cloudflare edge]
+    D --> E[gepinnovation.co.uk]
 ```
 
-1. `pnpm build` (Node 22, pnpm 10.18.0)
-2. Copy the **contents of `dist/`** plus `deploy/apache/.htaccess` into the
-   document root of the site.
-3. The `.htaccess` supplies the SPA fallback and long-lived caching.
+```bash
+pnpm build
+npx wrangler deploy      # uploads dist/ and attaches the custom domains
+```
 
-Nothing is compiled on the server — Apache serves the files exactly as built.
+`wrangler.jsonc` describes the Worker:
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| `assets.directory` | `./dist` | the Vite build output |
+| `assets.not_found_handling` | `single-page-application` | deep links resolve to `index.html` |
+| `routes` | apex + `www`, `custom_domain: true` | Cloudflare creates the DNS records and certificates |
+
+Do **not** add a `_redirects` file with `/* /index.html 200` — Workers rejects that as a loop (`code: 100324`).
 
 ## Local development
 
@@ -39,72 +48,78 @@ pnpm install
 pnpm dev        # http://localhost:5173
 pnpm check      # TypeScript
 pnpm build      # dist/
+python3 serve_local.py 8000   # preview the build with SPA fallback
 ```
 
-A dependency-free preview of the built site: `pnpm build && python3 serve_local.py 8000`.
+## DNS in Cloudflare
 
-## DNS at GoDaddy
+Web records are managed by the Worker — do not hand-edit `A`/`CNAME` for the apex
+or `www`; changing the `routes` entry and redeploying is the supported path.
 
-Only these records point at the web host:
+Mail and Microsoft 365 records must stay **DNS only** (grey cloud). Proxying them
+breaks the client's email:
 
-| Type | Name | Value |
+| Record | Value | Purpose |
 | --- | --- | --- |
-| `A` | `@` | the hosting IP shown in cPanel (e.g. `132.148.102.70`, same as `.com`) |
-| `CNAME` | `www` | `gepinnovation.co.uk` |
+| `MX` | `0 gepinnovation-co-uk.mail.protection.outlook.com` | mail delivery |
+| `TXT @` | `v=spf1 include:secureserver.net -all` | SPF |
+| `TXT @` | `NETORGFT19542149.onmicrosoft.com` | M365 domain verification |
+| `TXT _dmarc` | `v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;` | DMARC |
+| `CNAME autodiscover` | `autodiscover.outlook.com` | Outlook setup |
+| `CNAME email` | `email.secureserver.net` | webmail |
+| `CNAME sip` | `sipdir.online.lync.com` | Teams |
+| `CNAME lyncdiscover` | `webdir.online.lync.com` | Teams |
+| `CNAME msoid` | `clientconfig.microsoftonline-p.net` | M365 login |
+| `SRV _sipfederationtls._tcp`, `SRV _sip._tls` | federation TLS | Teams federation |
 
-Everything else must stay as it is, in particular:
+DNSSEC is intentionally off at the registrar; enable it through Cloudflare later
+if wanted.
 
-| Record | Purpose |
+## Rollback
+
+| Failure | Rollback |
 | --- | --- |
-| `MX` → `gepinnovation-co-uk.mail.protection.outlook.com` | Microsoft 365 mail |
-| `TXT` → `v=spf1 include:secureserver.net -all` | SPF |
-| `TXT` → `NETORGFT19542149.onmicrosoft.com` | M365 domain verification |
-| `TXT _dmarc` | DMARC policy |
-| `CNAME autodiscover` → `autodiscover.outlook.com` | Outlook setup |
-| `CNAME`/`A` for `email`, `sip`, `lyncdiscover`, `msoid` | Teams / M365 services |
+| Bad deploy | `npx wrangler rollback` (or redeploy a previous commit) |
+| Domain should point elsewhere | In Cloudflare DNS, replace the Worker's `A` record with the old target |
+| DNS should leave Cloudflare | At GoDaddy, set nameservers back to `ns49/ns50.domaincontrol.com` |
 
-Changing any of those breaks the client's company email.
-
-**Rollback:** point `A @` back at `75.2.60.5` and `CNAME www` at
-`gepinnovation.netlify.app`. Mail records are never touched, so email is
-unaffected throughout.
+Mail records are never touched by deploys or rollbacks, so email is unaffected.
 
 ## Handover to the client
 
-Nothing to transfer: the domain, DNS and hosting are already in the client's
-GoDaddy account. What he needs is access for the developer and a short
-walkthrough of the upload step.
+Everything is free-tier, and Cloudflare accounts allow **multiple members at no
+cost** — unlike the paid seats that pushed us off Netlify.
 
-1. **GoDaddy → Account Settings → Delegate Access** — invite the developer's
-   email with Domains + Hosting access. Avoid sharing the account password.
-2. Repositories: `GEP-Web` is his; the developer repo stays private.
-3. Document the deploy loop: `pnpm build` → cPanel File Manager → upload the zip
-   → extract into `public_html`.
+1. Cloudflare → **Manage Account → Members → Invite** the client's email (Super Administrator or Administrator).
+2. Optionally invite the developer into the client's own account if ownership should move entirely.
+3. Repositories: `GEP-Web` is already his; the developer repo stays private.
+4. Document the deploy loop: `pnpm build && npx wrangler deploy`.
 
 ## Costs
 
 | Item | Cost |
 | --- | --- |
-| Hosting | Already paid by the client (shared with the `.com` site) |
-| HTTPS certificate | Free (cPanel AutoSSL) |
+| Cloudflare Workers static assets | Free (100k requests/day) |
+| HTTPS certificate | Free |
 | Domain + Microsoft 365 | Paid by the client |
 
-No hosting badge, no per-seat fee and no additional accounts.
+No hosting badge, no per-seat fee.
 
 ## Troubleshooting
 
 | Symptom | Cause / fix |
 | --- | --- |
-| Deep links 404 | `.htaccess` missing from the document root, or `AllowOverride` disabled |
-| Files land in the wrong place | Upload into the **document root of `.co.uk`**, not a subfolder of the `.com` WordPress site |
-| `500 Internal Server Error` after upload | `.htaccess` syntax error or `mod_rewrite` unavailable — delete the file to restore |
-| No padlock on `.co.uk` | cPanel → **SSL/TLS Status → Run AutoSSL** once the domain is added |
-| Old version still showing | Browser cache — hashed bundles change every build, so hard-refresh |
-| Site feels slow / no CDN | Expected on shared hosting; move to Cloudflare or GitHub Pages if it matters |
+| `code 100117`: hostname already has DNS records | Delete the existing `A`/`CNAME` in Cloudflare, then redeploy |
+| `error code: 1042` / empty responses | The deploy pushed no assets; run `pnpm build` before `wrangler deploy` |
+| Deep links 404 | `assets.not_found_handling` missing from `wrangler.jsonc` |
+| Certificate not issued | Custom domain was just added — wait a minute, then reload |
+| Email stopped | A mail record was proxied (orange) or deleted — restore from the table above |
+| Old version still showing | Browser cache; bundles are fingerprinted, so hard-refresh |
 
-## Retired hosts
+## Retired setups
 
-- **Cloudflare Workers** (`gepinnovation.kelvinbenny14.workers.dev`) — `wrangler.jsonc`
-  removed in `ee70d00`. Delete the Worker in the Cloudflare dashboard.
-- **Netlify** (`gepinnovation.netlify.app`) — dropped for the free-tier badge and
-  paid collaborator seats. `netlify.toml` is removed with the cutover commit.
+- **Netlify** — free-tier badge plus paid collaborator seats. `netlify.toml` removed.
+- **Cloudflare Worker, pre-2026** — ran without `wrangler.jsonc` in the repo, so CI
+  deployed nothing. The config now lives in the repository.
+- **GoDaddy cPanel upload** — the client's plan is Managed WordPress, which cannot
+  host arbitrary static files. `deploy/apache/.htaccess` removed.

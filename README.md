@@ -122,20 +122,23 @@ link 404s on refresh.
 See [DEPLOY.md](./DEPLOY.md) for the live setup: accounts, DNS records, the
 deploy pipeline and the client handover steps.
 
-### GoDaddy cPanel (current host)
+### Cloudflare Workers (current host)
 
-`pnpm build` produces `dist/`. Copy its **contents** plus
-`deploy/apache/.htaccess` into the site's document root (`public_html`). That
-file provides the SPA fallback — so deep links resolve to `index.html` — plus
-long-lived caching for the fingerprinted bundles.
+`wrangler.jsonc` points the Worker at `./dist`, enables the SPA fallback
+(`not_found_handling: "single-page-application"`) and claims `gepinnovation.co.uk`
+and `www` as custom domains, so Cloudflare manages the DNS records and
+certificates itself.
 
-- Nothing is built on the server; upload the built files.
-- `.co.uk` must be its own document root (addon domain), not a subfolder of the
-  `.com` WordPress site, or WordPress' rewrite rules will hijack the routes.
+```bash
+pnpm build && npx wrangler deploy
+```
 
-> Only the web records may change. `MX`, `SPF`/`DMARC` `TXT` records and the
-> `autodiscover` CNAME carry the company's Microsoft 365 email — leave them
-> untouched.
+Response headers come from `client/public/_headers`. Do **not** add a
+`_redirects` catch-all — Workers rejects it as a loop (`code 100324`).
+
+> Only the web records are managed by the Worker. `MX`, `SPF`/`DMARC` `TXT`
+> records and the `autodiscover` CNAME carry the company's Microsoft 365 email —
+> leave them untouched, and never proxy them.
 
 ### Docker
 
