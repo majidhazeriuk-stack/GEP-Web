@@ -17,16 +17,45 @@ import {
   Clipboard,
   Download,
   Mail,
+  Sparkles,
   X,
 } from "lucide-react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import "./QuoteProvider.css";
 
 const QUOTE_EMAIL = "majid@gepinnovation.co.uk";
+
+export const PRODUCTS = [
+  {
+    id: "GEP Nest 600",
+    name: "GEP Nest 600",
+    spec: "600 W solar · 1,200 Wh battery",
+    badge: "Flagship · Ready to deploy",
+    isDevelopment: false,
+  },
+  {
+    id: "GEP Nest 1200",
+    name: "GEP Nest 1200",
+    spec: "1.2 kWp tracking array · 4 kWh",
+    badge: "In development · Towable",
+    isDevelopment: true,
+  },
+  {
+    id: "GEP Nest 3600",
+    name: "GEP Nest 3600",
+    spec: "3.6 kWp shelter · 10 kWh LiFePO₄",
+    badge: "In development · Shelter",
+    isDevelopment: true,
+  },
+] as const;
+
+export type ProductId = (typeof PRODUCTS)[number]["id"];
+
 const USE_CASES = [
   "Events & pop-ups",
   "E-bike & scooter charging",
   "Off-grid work",
+  "EV / Drone / Site power",
   "Other",
 ] as const;
 
@@ -42,29 +71,58 @@ type ContactDetails = {
 };
 
 type QuoteDraft = ContactDetails & {
+  product: ProductId;
   useCase: UseCase;
   quantity: number;
 };
 
+export type OpenQuoteInput =
+  | string
+  | {
+      product?: ProductId | string;
+      useCase?: string;
+    };
+
 type QuoteContextValue = {
-  openQuote: (useCase?: string) => void;
+  openQuote: (input?: OpenQuoteInput) => void;
 };
 
 const QuoteContext = createContext<QuoteContextValue | null>(null);
 
-function findUseCase(value?: string) {
+function findProduct(value?: string): ProductId | undefined {
+  if (!value) return undefined;
+  const normalised = value.trim().toLocaleLowerCase();
+  const match = PRODUCTS.find(
+    item =>
+      item.id.toLocaleLowerCase() === normalised ||
+      normalised.includes(item.id.toLocaleLowerCase().replace("gep ", ""))
+  );
+  return match?.id;
+}
+
+function findUseCase(value?: string): UseCase | undefined {
   const normalisedValue = value?.trim().toLocaleLowerCase();
   return USE_CASES.find(
     option => option.toLocaleLowerCase() === normalisedValue
   );
 }
 
+function isProductInDevelopment(product: ProductId): boolean {
+  return (
+    PRODUCTS.find(item => item.id === product)?.isDevelopment ?? false
+  );
+}
+
 function buildDraftText(draft: QuoteDraft) {
+  const inDev = isProductInDevelopment(draft.product);
   const lines = [
     "Hello GEP Innovation,",
     "",
-    "I would like to request a quote for GEP Nest 600.",
+    inDev
+      ? `I would like to register interest and request a quote for ${draft.product} (in development).`
+      : `I would like to request a quote for ${draft.product}.`,
     "",
+    `Product: ${draft.product}`,
     `Use case: ${draft.useCase}`,
     `Quantity: ${draft.quantity}`,
     "",
@@ -79,7 +137,7 @@ function buildDraftText(draft: QuoteDraft) {
 }
 
 function buildMailtoLink(draft: QuoteDraft) {
-  const subject = `Quote request — ${draft.useCase} (${draft.quantity})`;
+  const subject = `Quote request — ${draft.product} · ${draft.useCase} (${draft.quantity})`;
   return `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
     buildDraftText(draft)
   )}`;
@@ -103,6 +161,8 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
 
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState<Step>(1);
+  const [selectedProduct, setSelectedProduct] =
+    useState<ProductId>("GEP Nest 600");
   const [selectedUseCase, setSelectedUseCase] = useState<UseCase | undefined>();
   const [quantity, setQuantity] = useState("1");
   const [quantityError, setQuantityError] = useState("");
@@ -117,13 +177,22 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   const [draft, setDraft] = useState<QuoteDraft | null>(null);
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
 
-  const openQuote = useCallback((useCase?: string) => {
+  const openQuote = useCallback((input?: OpenQuoteInput) => {
     const activeElement = document.activeElement;
     openerRef.current =
       activeElement instanceof HTMLElement ? activeElement : null;
 
-    const preselectedUseCase = findUseCase(useCase);
-    if (preselectedUseCase) setSelectedUseCase(preselectedUseCase);
+    if (typeof input === "string") {
+      const matchedProduct = findProduct(input);
+      const matchedUseCase = findUseCase(input);
+      if (matchedProduct) setSelectedProduct(matchedProduct);
+      if (matchedUseCase) setSelectedUseCase(matchedUseCase);
+    } else if (input && typeof input === "object") {
+      const matchedProduct = findProduct(input.product);
+      const matchedUseCase = findUseCase(input.useCase);
+      if (matchedProduct) setSelectedProduct(matchedProduct);
+      if (matchedUseCase) setSelectedUseCase(matchedUseCase);
+    }
 
     setStep(1);
     setUseCaseError("");
@@ -257,6 +326,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
     }
 
     setDraft({
+      product: selectedProduct,
       useCase: selectedUseCase,
       quantity: parsedQuantity,
       name: cleanName,
@@ -312,7 +382,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
           <header className="quote-dialog__header">
             <div>
               <p className="quote-dialog__eyebrow">
-                GEP ENERGY / QUOTE REQUEST
+                GEP ENERGY / QUOTE & ENQUIRY
               </p>
               <p className="quote-dialog__step" aria-live="polite">
                 Step {step} of 3
@@ -337,10 +407,57 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
               <div className="quote-dialog__intro">
                 <h2 id="quote-title">Tell us what you are planning.</h2>
                 <p id="quote-description">
-                  A few details help our team prepare the right conversation.
-                  This local configuration does not calculate a price.
+                  Select a GEP Nest model and use case so our team can prepare
+                  the right setup and pricing conversation.
                 </p>
               </div>
+
+              <fieldset className="quote-dialog__fieldset">
+                <legend>Which GEP Nest model are you interested in?</legend>
+                <div className="quote-dialog__products">
+                  {PRODUCTS.map(product => {
+                    const isSelected = selectedProduct === product.id;
+                    return (
+                      <label
+                        className="quote-dialog__product"
+                        key={product.id}
+                      >
+                        <input
+                          className="quote-dialog__option-input"
+                          type="radio"
+                          name="quote-product"
+                          value={product.id}
+                          checked={isSelected}
+                          onChange={() => setSelectedProduct(product.id)}
+                        />
+                        <span className="quote-dialog__product-card">
+                          <span className="quote-dialog__product-top">
+                            <span
+                              className={`quote-dialog__product-badge${
+                                product.isDevelopment
+                                  ? " is-dev"
+                                  : " is-flagship"
+                              }`}
+                            >
+                              {!product.isDevelopment && (
+                                <Sparkles size={12} aria-hidden="true" />
+                              )}
+                              {product.badge}
+                            </span>
+                            <Check
+                              aria-hidden="true"
+                              size={18}
+                              strokeWidth={2.4}
+                            />
+                          </span>
+                          <strong>{product.name}</strong>
+                          <small>{product.spec}</small>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
 
               <fieldset
                 className="quote-dialog__fieldset"
@@ -369,7 +486,7 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
                           <span>{option}</span>
                           <Check
                             aria-hidden="true"
-                            size={17}
+                            size={18}
                             strokeWidth={2.4}
                           />
                         </span>
@@ -445,8 +562,9 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
               <div className="quote-dialog__intro">
                 <h2 id="quote-title">Where should we send the details?</h2>
                 <p id="quote-description">
-                  These details are added to your email draft. They stay in your
-                  browser until you choose to send it.
+                  These details are added to your email draft for{" "}
+                  <strong>{selectedProduct}</strong>. They stay in your browser
+                  until you choose to send it.
                 </p>
               </div>
 
@@ -575,6 +693,10 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
                 className="quote-dialog__summary"
                 aria-label="Quote request summary"
               >
+                <div>
+                  <span>Product</span>
+                  <strong>{draft.product}</strong>
+                </div>
                 <div>
                   <span>Use case</span>
                   <strong>{draft.useCase}</strong>

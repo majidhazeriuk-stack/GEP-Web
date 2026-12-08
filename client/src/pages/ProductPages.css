@@ -1050,3 +1050,404 @@
     transition-duration: 0ms !important;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Blurred-green ambience, animated product stages & readability pass.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.sales-product,
+.sales-catalog {
+  overflow-x: clip;
+}
+
+/* Ambient hero backdrop shared by Nest 600 and the catalogue. */
+:is(.sales-product, .sales-catalog) .sales-hero,
+.sales-catalog-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.product-hero-aura {
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  height: min(880px, 96vh);
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.product-hero-aura__grid {
+  position: absolute;
+  inset: -20% -8%;
+  background-image:
+    linear-gradient(to right, #20221f0c 1px, transparent 1px),
+    linear-gradient(to bottom, #20221f0c 1px, transparent 1px);
+  background-size: 66px 66px;
+  mask-image: radial-gradient(
+    ellipse 60% 55% at 55% 40%,
+    #000 20%,
+    transparent 78%
+  );
+  animation: product-grid-drift 28s linear infinite;
+}
+
+.product-hero-aura__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(76px);
+  opacity: 0.6;
+}
+
+.product-hero-aura__orb--green {
+  top: -6%;
+  right: 2%;
+  width: clamp(280px, 34vw, 520px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #00712f59, transparent 68%);
+  animation: product-orb-float 16s ease-in-out infinite;
+}
+
+.product-hero-aura__orb--canopy {
+  bottom: -8%;
+  left: -4%;
+  width: clamp(320px, 40vw, 600px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #8fc6a05c, transparent 70%);
+  animation: product-orb-float 21s ease-in-out infinite reverse;
+}
+
+@keyframes product-grid-drift {
+  to {
+    background-position: 66px 66px;
+  }
+}
+
+@keyframes product-orb-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 26px, 0) scale(1.08);
+  }
+}
+
+/* Green stage treatments. */
+.sales-product-stage {
+  background: linear-gradient(165deg, #e4f0e8 0%, #d3e7da 58%, #c6dfd0 100%);
+}
+
+.sales-product-stage::before {
+  background: #b9d8c4;
+  opacity: 0.55;
+}
+
+.sales-stage-glow {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 0;
+  width: min(78%, 560px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffffb8 0%,
+    #8fc6a066 40%,
+    transparent 70%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+:is(.sales-product, .sales-catalog) .sales-stage-orbit {
+  border-color: #9fc4ab;
+}
+
+.sales-stage-orbit--inner {
+  top: 22%;
+  right: -1%;
+  width: 54%;
+  border-style: dashed;
+  border-color: #a9c9b3;
+  animation: product-orbit-spin 46s linear infinite;
+}
+
+@keyframes product-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Floating spec badges on the Nest 600 stage. */
+.sales-stage-badge {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: var(--green);
+  background: #f9fcf9ef;
+  border: 1px solid #ffffffc7;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px #1d24141f;
+  backdrop-filter: blur(8px);
+}
+
+.sales-stage-badge strong {
+  display: block;
+  color: var(--ink);
+  font: 600 17px/1.1 var(--heading-font);
+}
+
+.sales-stage-badge small {
+  display: block;
+  margin-top: 3px;
+  color: #5c6b60;
+  font: 600 10px var(--mono-font);
+  letter-spacing: 0.08em;
+}
+
+.sales-stage-badge--solar {
+  top: 92px;
+  right: 26px;
+  animation: product-badge-float 7s ease-in-out infinite;
+}
+
+.sales-stage-badge--battery {
+  bottom: 74px;
+  left: 24px;
+  animation: product-badge-float 8.5s ease-in-out 0.6s infinite;
+}
+
+@keyframes product-badge-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Catalogue imagery joins the green stage language. */
+.sales-catalog-image {
+  background: linear-gradient(165deg, #e4f0e8 0%, #d3e7da 60%, #c8e0d2 100%);
+}
+
+.sales-catalog-image::after {
+  background: #b9d8c4;
+  opacity: 0.55;
+}
+
+.sales-catalog-image .sales-stage-glow {
+  width: min(70%, 480px);
+}
+
+/* Hero pill eyebrow. */
+.sales-eyebrow--pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #bfe0cc;
+  border-radius: 999px;
+  background: #e6f3eb;
+  color: var(--green) !important;
+  font-size: 11px !important;
+}
+
+/* Readability: body copy, labels and controls. */
+:is(.sales-product, .sales-catalog) p {
+  font-size: 16px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-eyebrow,
+:is(.sales-product, .sales-catalog) .sales-mono {
+  font-size: 12px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-button {
+  font-size: 15px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-stat-row dt {
+  font-size: 11px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-availability-note {
+  font-size: 12px !important;
+}
+
+.sales-product-bar .sales-wrap {
+  font-size: 15px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-bar-detail {
+  font-size: 13px;
+}
+
+.sales-product-bar a {
+  font-size: 12px;
+}
+
+.sales-product .sales-button.compact {
+  min-height: 40px;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-tabs button {
+  font-size: 17px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-overview-lede > p:last-child {
+  font-size: 23px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-feature-card {
+  transition:
+    background-color 0.25s ease,
+    transform 0.28s var(--motion-ease);
+}
+
+:is(.sales-product, .sales-catalog) .sales-feature-card:hover {
+  background: #f4f7f0;
+  transform: translateY(-3px);
+}
+
+:is(.sales-product, .sales-catalog) .sales-feature-card h3 {
+  font-size: 19px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-feature-card p {
+  font-size: 14px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-spec-intro p {
+  font-size: 15px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-specification-table th {
+  font-size: 12px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-specification-table td {
+  font-size: 15px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-resource-card .sales-mono {
+  font-size: 11px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-resource-card strong {
+  font-size: 21px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-faq button {
+  font-size: 17px;
+}
+
+:is(.sales-product, .sales-catalog) .sales-faq p {
+  font-size: 15px;
+}
+
+.sales-catalog-heading > p {
+  font-size: 21px;
+}
+
+.sales-catalog-nav a {
+  font-size: 12px;
+}
+
+.sales-catalog-copy p {
+  font-size: 16px;
+}
+
+.sales-product .gallery-count {
+  font-size: 12px;
+}
+
+@media (max-width: 920px) {
+  .sales-stage-badge--solar {
+    top: 74px;
+    right: 16px;
+  }
+
+  .sales-stage-badge--battery {
+    bottom: 62px;
+    left: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sales-stage-badge {
+    gap: 8px;
+    padding: 9px 12px;
+  }
+
+  .sales-stage-badge strong {
+    font-size: 14px;
+  }
+
+  .sales-stage-badge small {
+    font-size: 8px;
+  }
+
+  .sales-stage-badge--solar {
+    top: 66px;
+    right: 12px;
+  }
+
+  .sales-stage-badge--battery {
+    bottom: 54px;
+    left: 12px;
+  }
+
+  :is(.sales-product, .sales-catalog) p {
+    font-size: 15px;
+  }
+
+  :is(.sales-product, .sales-catalog) .sales-eyebrow,
+  :is(.sales-product, .sales-catalog) .sales-mono {
+    font-size: 11px;
+  }
+
+  :is(.sales-product, .sales-catalog) .sales-tabs button {
+    font-size: 15px;
+  }
+
+  :is(.sales-product, .sales-catalog) .sales-faq button {
+    font-size: 15px;
+  }
+
+  :is(.sales-product, .sales-catalog) .sales-faq p {
+    font-size: 14px;
+  }
+
+  :is(.sales-product, .sales-catalog) .sales-specification-table th {
+    font-size: 11px;
+  }
+
+  :is(.sales-product, .sales-catalog) .sales-specification-table td {
+    font-size: 14px;
+  }
+
+  .sales-catalog-heading > p {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-hero-aura__grid,
+  .product-hero-aura__orb,
+  .sales-stage-orbit--inner,
+  .sales-stage-badge {
+    animation: none;
+  }
+}

@@ -611,3 +611,47 @@
     transition: none;
   }
 }
+
+/* Readability pass: stage labels, hotspot panel and mobile sizes. */
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__hint {
+  font-size: 11px;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__detail-panel
+  h3 {
+  font-size: 16px;
+}
+
+:is(.sales-home, .sales-applications)
+  .hero-product-stage.product-showcase
+  .product-showcase__detail-panel
+  p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (max-width: 767px) {
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__hint {
+    font-size: 10px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__detail-panel
+    h3 {
+    font-size: 14px;
+  }
+
+  :is(.sales-home, .sales-applications)
+    .hero-product-stage.product-showcase
+    .product-showcase__detail-panel
+    p {
+    font-size: 13px;
+  }
+}

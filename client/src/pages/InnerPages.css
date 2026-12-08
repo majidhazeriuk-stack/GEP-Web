@@ -273,3 +273,252 @@
     padding-bottom: 35px;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Animated page-hero ambience, living brand block & readability pass.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.page-hero__aura {
+  position: absolute;
+  top: -60px;
+  bottom: -30px;
+  left: 50%;
+  z-index: 0;
+  width: 100vw;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-hero__grid {
+  position: absolute;
+  inset: -20% -10%;
+  background-image:
+    linear-gradient(to right, #20221f0d 1px, transparent 1px),
+    linear-gradient(to bottom, #20221f0d 1px, transparent 1px);
+  background-size: 66px 66px;
+  mask-image: radial-gradient(
+    ellipse 62% 55% at 50% 42%,
+    #000 20%,
+    transparent 78%
+  );
+  animation: page-grid-drift 26s linear infinite;
+}
+
+.page-hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.55;
+}
+
+.page-hero__orb--green {
+  top: -10%;
+  right: 2%;
+  width: clamp(260px, 32vw, 480px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #00712f66, transparent 68%);
+  animation: page-orb-float 16s ease-in-out infinite;
+}
+
+.page-hero__orb--canopy {
+  bottom: -22%;
+  left: 6%;
+  width: clamp(300px, 38vw, 560px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #8fc6a05c, transparent 70%);
+  animation: page-orb-float 21s ease-in-out infinite reverse;
+}
+
+.page-hero__orb--accent {
+  top: 18%;
+  left: -8%;
+  width: clamp(180px, 20vw, 320px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #af01003d, transparent 72%);
+  animation: page-orb-float 19s ease-in-out infinite;
+}
+
+@keyframes page-grid-drift {
+  to {
+    background-position: 66px 66px;
+  }
+}
+
+@keyframes page-orb-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 24px, 0) scale(1.07);
+  }
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  font-size: 11px;
+}
+
+/* Living numeric/logo block on the About page. */
+.about-brand {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.about-brand__glow {
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 30% 30%, #00712f2e, transparent 60%),
+    radial-gradient(circle at 75% 70%, #8fc6a04a, transparent 62%);
+  filter: blur(30px);
+  animation: about-glow-pulse 9s ease-in-out infinite;
+}
+
+.about-brand__orbit {
+  position: absolute;
+  inset: 12% 18%;
+  z-index: -1;
+  border: 1px dashed #00712f3d;
+  border-radius: 50%;
+  animation: about-orbit-spin 40s linear infinite;
+}
+
+.about-brand img,
+.about-brand > span:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes about-glow-pulse {
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes about-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* About value cards. */
+.about-values article {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgb(255 254 249 / 0.88);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.28s var(--motion-ease),
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.about-values article:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+  box-shadow: 0 16px 34px rgb(0 113 47 / 0.1);
+}
+
+.about-values__icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 18px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.about-values svg {
+  margin-bottom: 0;
+}
+
+.page-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Readability pass. */
+.page-breadcrumbs {
+  font-size: 12px;
+}
+.page-hero p {
+  font-size: 17px;
+  line-height: 1.75;
+}
+.image-gallery .gallery-count {
+  font-size: 12px;
+}
+.company-number {
+  font-size: 12px;
+}
+.about-intro p {
+  font-size: 16px;
+}
+.about-brand > span:last-child {
+  font-size: 12px;
+}
+.about-values h3 {
+  font-size: 24px;
+}
+.about-values p {
+  font-size: 15px;
+}
+.page-cta p {
+  font-size: 15px;
+}
+.legal-information p {
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .page-hero p {
+    font-size: 15px;
+  }
+  .page-breadcrumbs {
+    font-size: 11px;
+  }
+  .about-intro p {
+    font-size: 15px;
+  }
+  .about-values p {
+    font-size: 14px;
+  }
+  .page-cta p {
+    font-size: 14px;
+  }
+  .legal-information p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero__grid,
+  .page-hero__orb,
+  .about-brand__glow,
+  .about-brand__orbit {
+    animation: none;
+  }
+}

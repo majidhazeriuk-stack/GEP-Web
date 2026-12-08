@@ -188,3 +188,15 @@
     animation: none;
   }
 }
+
+/* Readability pass: node labels and explanatory copy. */
+.power-flow__node .sales-mono {
+  font-size: 12px;
+}
+.power-flow__node p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.power-flow__note {
+  font-size: 12px;
+}

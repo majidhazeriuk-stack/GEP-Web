@@ -1,19 +1,20 @@
 .quote-dialog {
-  width: min(620px, calc(100vw - 32px));
-  max-width: 620px;
-  max-height: min(90dvh, 800px);
+  width: min(680px, calc(100vw - 32px));
+  max-width: 680px;
+  max-height: min(92dvh, 860px);
   margin: auto;
   padding: 0;
   overflow: auto;
   color: var(--ink, #20221f);
   background: #fffdf8;
   border: 1px solid #ddd4cc;
-  border-radius: 18px;
-  box-shadow: 0 26px 80px rgba(32, 34, 31, 0.24);
+  border-radius: 20px;
+  box-shadow: 0 28px 85px rgba(32, 34, 31, 0.28);
 }
 
 .quote-dialog::backdrop {
-  background: rgba(32, 34, 31, 0.56);
+  background: rgba(20, 28, 22, 0.6);
+  backdrop-filter: blur(6px);
   animation: quote-backdrop-in 180ms ease-out both;
 }
 
@@ -22,7 +23,7 @@
 }
 
 .quote-dialog__panel {
-  padding: 30px 36px 36px;
+  padding: 32px 38px 38px;
 }
 
 .quote-dialog__header {
@@ -38,7 +39,7 @@
 .quote-dialog__step {
   margin: 0;
   font-family: var(--mono-font, "IBM Plex Mono", monospace);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.5;
@@ -46,18 +47,18 @@
 }
 
 .quote-dialog__eyebrow {
-  color: var(--accent, #f75b35);
+  color: var(--green, #00712f);
 }
 
 .quote-dialog__step {
-  margin-top: 7px;
-  color: #77756f;
+  margin-top: 6px;
+  color: #6a6861;
 }
 
 .quote-dialog__close {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   flex: 0 0 auto;
   padding: 0;
   color: var(--ink, #20221f);
@@ -66,7 +67,10 @@
   background: transparent;
   border: 1px solid #ddd4cc;
   border-radius: 50%;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 .quote-dialog__close:hover {
@@ -76,31 +80,31 @@
 }
 
 .quote-dialog__content {
-  padding-top: 31px;
+  padding-top: 28px;
 }
 
 .quote-dialog__intro h2 {
-  max-width: 510px;
+  max-width: 540px;
   margin: 0;
   font-family: var(--heading-font, "Space Grotesk", sans-serif);
-  font-size: clamp(31px, 5vw, 43px);
+  font-size: clamp(32px, 5vw, 44px);
   font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
 
 .quote-dialog__intro p {
-  max-width: 510px;
-  margin: 15px 0 0;
-  color: #625f58;
+  max-width: 540px;
+  margin: 14px 0 0;
+  color: #54524c;
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.65;
 }
 
 .quote-dialog__fieldset {
   min-width: 0;
-  margin: 29px 0 0;
+  margin: 26px 0 0;
   padding: 0;
   border: 0;
 }
@@ -109,12 +113,117 @@
 .quote-dialog__quantity-field > label,
 .quote-dialog__field > label {
   display: block;
-  margin: 0 0 11px;
+  margin: 0 0 12px;
   color: var(--ink, #20221f);
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
+}
+
+.quote-dialog__products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quote-dialog__product {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.quote-dialog__product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 112px;
+  gap: 7px;
+  padding: 14px;
+  background: #fffdf8;
+  border: 1.5px solid #ddd4cc;
+  border-radius: 12px;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.quote-dialog__product:hover .quote-dialog__product-card {
+  border-color: var(--green, #00712f);
+  transform: translateY(-2px);
+}
+
+.quote-dialog__product-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.quote-dialog__product-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-family: var(--mono-font, "IBM Plex Mono", monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.quote-dialog__product-badge.is-flagship {
+  background: #e6f3eb;
+  color: var(--green, #00712f);
+}
+
+.quote-dialog__product-badge.is-dev {
+  background: #f5ece6;
+  color: #8c3d1e;
+}
+
+.quote-dialog__product-card > strong {
+  margin-top: 4px;
+  font-family: var(--heading-font, "Space Grotesk", sans-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink, #20221f);
+}
+
+.quote-dialog__product-card > small {
+  font-family: var(--body-font, Manrope, sans-serif);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #625f58;
+}
+
+.quote-dialog__product-top > svg {
+  flex: 0 0 auto;
+  opacity: 0;
+  color: var(--green, #00712f);
+  transform: scale(0.7);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.quote-dialog__option-input:checked + .quote-dialog__product-card {
+  background: #f1f8f3;
+  border-color: var(--green, #00712f);
+  box-shadow: 0 8px 20px rgba(0, 113, 47, 0.1);
+}
+
+.quote-dialog__option-input:checked
+  + .quote-dialog__product-card
+  .quote-dialog__product-top
+  > svg {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .quote-dialog__options {
@@ -142,28 +251,34 @@
 
 .quote-dialog__option-card {
   display: flex;
-  min-height: 72px;
+  min-height: 66px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 15px 16px;
-  color: #413f3a;
+  padding: 14px 16px;
+  color: #383631;
   font-family: var(--heading-font, "Space Grotesk", sans-serif);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.25;
   background: #fffdf8;
-  border: 1px solid #ddd4cc;
-  border-radius: 8px;
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  border: 1.5px solid #ddd4cc;
+  border-radius: 10px;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .quote-dialog__option-card svg {
   flex: 0 0 auto;
   opacity: 0;
-  color: var(--accent, #f75b35);
+  color: var(--green, #00712f);
   transform: scale(0.7);
-  transition: opacity 160ms ease, transform 160ms ease;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
 }
 
 .quote-dialog__option:hover .quote-dialog__option-card {
@@ -173,8 +288,8 @@
 
 .quote-dialog__option-input:checked + .quote-dialog__option-card {
   color: var(--ink, #20221f);
-  background: #fff3ee;
-  border-color: var(--accent, #f75b35);
+  background: #f1f8f3;
+  border-color: var(--green, #00712f);
 }
 
 .quote-dialog__option-input:checked + .quote-dialog__option-card svg {
@@ -183,30 +298,31 @@
 }
 
 .quote-dialog__option-input:focus-visible + .quote-dialog__option-card,
+.quote-dialog__option-input:focus-visible + .quote-dialog__product-card,
 .quote-dialog__field input:focus-visible,
 .quote-dialog__field textarea:focus-visible,
 .quote-dialog__quantity-control input:focus-visible,
 .quote-dialog__copy-fallback textarea:focus-visible {
-  outline: 2px solid var(--accent, #f75b35);
+  outline: 2px solid var(--green, #00712f);
   outline-offset: 3px;
 }
 
 .quote-dialog__quantity-field {
-  margin-top: 25px;
+  margin-top: 24px;
 }
 
 .quote-dialog__quantity-control {
   display: flex;
-  max-width: 226px;
+  max-width: 240px;
   align-items: stretch;
   overflow: hidden;
   background: #fffdf8;
-  border: 1px solid #ddd4cc;
-  border-radius: 8px;
+  border: 1.5px solid #ddd4cc;
+  border-radius: 10px;
 }
 
 .quote-dialog__quantity-control:focus-within {
-  border-color: var(--accent, #f75b35);
+  border-color: var(--green, #00712f);
 }
 
 .quote-dialog__quantity-control input {
@@ -215,7 +331,7 @@
   padding: 12px 14px;
   color: var(--ink, #20221f);
   font-family: var(--mono-font, "IBM Plex Mono", monospace);
-  font-size: 15px;
+  font-size: 16px;
   background: transparent;
   border: 0;
 }
@@ -223,18 +339,18 @@
 .quote-dialog__quantity-control span {
   display: flex;
   align-items: center;
-  padding: 0 13px;
-  color: #6c6963;
+  padding: 0 14px;
+  color: #5c5953;
   font-family: var(--mono-font, "IBM Plex Mono", monospace);
-  font-size: 11px;
+  font-size: 13px;
   border-left: 1px solid #ddd4cc;
 }
 
 .quote-dialog__field-note,
 .quote-dialog__optional {
-  color: #77736c;
+  color: #6a665f;
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -251,7 +367,7 @@
   margin: 8px 0 0;
   color: #b52912;
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   line-height: 1.4;
 }
@@ -259,22 +375,24 @@
 .quote-dialog__contact-fields {
   display: grid;
   gap: 18px;
-  margin-top: 29px;
+  margin-top: 26px;
 }
 
 .quote-dialog__field input,
 .quote-dialog__field textarea {
   display: block;
   width: 100%;
-  padding: 12px 13px;
+  padding: 13px 14px;
   color: var(--ink, #20221f);
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.45;
   background: #fffdf8;
-  border: 1px solid #ddd4cc;
-  border-radius: 7px;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  border: 1.5px solid #ddd4cc;
+  border-radius: 9px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .quote-dialog__field textarea {
@@ -284,8 +402,8 @@
 
 .quote-dialog__field input:focus,
 .quote-dialog__field textarea:focus {
-  border-color: var(--accent, #f75b35);
-  box-shadow: 0 0 0 3px rgba(247, 91, 53, 0.1);
+  border-color: var(--green, #00712f);
+  box-shadow: 0 0 0 3px rgba(0, 113, 47, 0.12);
 }
 
 .quote-dialog__actions,
@@ -293,8 +411,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 31px;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 .quote-dialog__actions--end {
@@ -303,21 +421,25 @@
 
 .quote-dialog__button {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 11px 16px;
+  gap: 10px;
+  padding: 12px 20px;
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 13px;
-  font-weight: 750;
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  border-radius: 7px;
-  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  border-radius: 9px;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
 }
 
 .quote-dialog__button:hover {
@@ -326,14 +448,14 @@
 
 .quote-dialog__button--primary {
   color: #fffdf8;
-  background: var(--accent, #f75b35);
-  border-color: var(--accent, #f75b35);
+  background: var(--accent, #af0100);
+  border-color: var(--accent, #af0100);
 }
 
 .quote-dialog__button--primary:hover {
   color: #fffdf8;
-  background: #df4825;
-  border-color: #df4825;
+  background: #d11917;
+  border-color: #d11917;
 }
 
 .quote-dialog__button--secondary {
@@ -349,8 +471,8 @@
 
 .quote-dialog__button--text {
   min-height: auto;
-  padding: 9px 3px;
-  color: #68655f;
+  padding: 9px 4px;
+  color: #5d5a54;
   background: transparent;
 }
 
@@ -361,30 +483,30 @@
 
 .quote-dialog__ready-icon {
   display: grid;
-  width: 53px;
-  height: 53px;
+  width: 56px;
+  height: 56px;
   margin-bottom: 20px;
-  color: var(--accent, #f75b35);
+  color: var(--green, #00712f);
   place-items: center;
-  background: #fff0ea;
-  border: 1px solid #ffc8b9;
+  background: #e6f3eb;
+  border: 1px solid #b5dec4;
   border-radius: 50%;
 }
 
 .quote-dialog__summary {
   display: grid;
   gap: 0;
-  margin-top: 27px;
+  margin-top: 26px;
   background: #faf7f1;
   border: 1px solid #ddd4cc;
-  border-radius: 9px;
+  border-radius: 10px;
 }
 
 .quote-dialog__summary div {
   display: grid;
-  grid-template-columns: minmax(92px, 0.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(105px, 0.42fr) minmax(0, 1fr);
   gap: 14px;
-  padding: 13px 15px;
+  padding: 14px 16px;
   border-bottom: 1px solid #e5ddd5;
 }
 
@@ -393,9 +515,9 @@
 }
 
 .quote-dialog__summary span {
-  color: #77736c;
+  color: #6b6760;
   font-family: var(--mono-font, "IBM Plex Mono", monospace);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.07em;
   line-height: 1.5;
@@ -406,7 +528,7 @@
   min-width: 0;
   color: var(--ink, #20221f);
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -414,12 +536,12 @@
 
 .quote-dialog__notice {
   margin: 18px 0 0;
-  padding-left: 12px;
-  color: #625f58;
+  padding-left: 14px;
+  color: #54524c;
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
-  border-left: 2px solid var(--accent, #f75b35);
+  border-left: 3px solid var(--green, #00712f);
 }
 
 .quote-dialog__notice strong {
@@ -432,15 +554,15 @@
 
 .quote-dialog__copy-status {
   margin: 12px 0 0;
-  color: #27633d;
+  color: #1e6b3b;
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .quote-dialog__copy-fallback {
   margin-top: 14px;
-  padding: 13px;
+  padding: 14px;
   background: #fff4ef;
   border: 1px solid #ffc8b9;
   border-radius: 8px;
@@ -450,7 +572,7 @@
   margin: 0 0 10px;
   color: #7b361f;
   font-family: var(--body-font, Manrope, sans-serif);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -458,15 +580,15 @@
   display: block;
   width: 100%;
   min-height: 120px;
-  padding: 10px;
+  padding: 12px;
   color: var(--ink, #20221f);
   font-family: var(--mono-font, "IBM Plex Mono", monospace);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
   resize: vertical;
   background: #fffdf8;
   border: 1px solid #ddd4cc;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 @keyframes quote-dialog-in {
@@ -481,46 +603,39 @@
 }
 
 @keyframes quote-backdrop-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .quote-dialog {
     position: fixed;
     inset: auto 0 0;
     width: 100%;
     max-width: none;
-    max-height: 90dvh;
+    max-height: 92dvh;
     margin: 0;
     border-right: 0;
     border-bottom: 0;
     border-left: 0;
-    border-radius: 18px 18px 0 0;
+    border-radius: 20px 20px 0 0;
   }
 
   .quote-dialog__panel {
-    padding: 23px 20px 28px;
+    padding: 24px 20px 30px;
   }
 
-  .quote-dialog__header {
-    padding-bottom: 18px;
-  }
-
-  .quote-dialog__content {
-    padding-top: 25px;
-  }
-
-  .quote-dialog__intro h2 {
-    font-size: 32px;
-  }
-
+  .quote-dialog__products,
   .quote-dialog__options {
     grid-template-columns: 1fr;
   }
 
-  .quote-dialog__option-card {
-    min-height: 61px;
+  .quote-dialog__product-card {
+    min-height: auto;
   }
 
   .quote-dialog__actions,
@@ -537,7 +652,8 @@
     justify-content: stretch;
   }
 
-  .quote-dialog__actions:not(.quote-dialog__actions--end) .quote-dialog__button {
+  .quote-dialog__actions:not(.quote-dialog__actions--end)
+    .quote-dialog__button {
     flex: 1 1 140px;
   }
 
@@ -567,4 +683,12 @@
 
 .quote-dialog--reduced-motion * {
   transition: none;
+}
+
+/* Final readability nudge for card metadata. */
+.quote-dialog__product-badge {
+  font-size: 11px;
+}
+.quote-dialog__product-card > small {
+  font-size: 14px;
 }

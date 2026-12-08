@@ -18,6 +18,8 @@ import { useQuote } from "@/components/QuoteProvider";
 import UseCasesSection from "@/components/UseCasesSection";
 import ProductShowcase from "@/components/ProductShowcase";
 import PowerFlow from "@/components/PowerFlow";
+import PowerCalculator from "@/components/PowerCalculator";
+import ProductLineup from "@/components/ProductLineup";
 import CountUp from "@/components/CountUp";
 import "./SalesHome.css";
 
@@ -58,20 +60,20 @@ const faqs = [
     a: "The unit supports USB-A, USB-C, wireless charging, 12 V DC and 220 V AC output for compatible devices, e-bikes and scooters. The protected output is limited to 1,200 W, so your combined connected load needs to stay within this rating.",
   },
   {
+    q: "How do Nest 600, Nest 1200 and Nest 3600 compare?",
+    a: "GEP Nest 600 (600 W solar, 1.2 kWh storage, 1.2 kW output) is our flagship wheeled unit for events, micromobility and pop-up sites. Nest 1200 (1.2 kWp tracking array, 4 kWh, 3 kW) is a towable solar trailer in development, and Nest 3600 (3.6 kWp unfolding array, 10 kWh LiFePO₄, 4–6 kW) is an off-grid solar shelter in development for EV charging and field workspaces.",
+  },
+  {
     q: "Do I need a permanent installation?",
     a: "No fixed installation is needed for off-grid operation. The modular unit generates solar power and stores energy in its battery. It is designed to deploy in under 10 minutes.",
   },
   {
-    q: "How portable is it?",
+    q: "How portable is Nest 600?",
     a: "Nest 600 is a wheeled, transportable unit. It weighs 55 kg with solar panels or 30 kg without panels, and measures 55 × 60 × 110 cm when undeployed. Consider access and handling when planning your site.",
   },
   {
-    q: "How much does it cost?",
-    a: "Pricing and availability are confirmed directly by the GEP team. Request a quote with your use case and quantity so the team can discuss a suitable setup. No payment or order is placed through this site.",
-  },
-  {
-    q: "What happens after I request a quote?",
-    a: "Our guided form prepares a quote-request draft in your browser. You can open it in your email app, copy it or download it, then send it to the GEP team. Nothing is submitted automatically.",
+    q: "How much does it cost and how do I request a quote?",
+    a: "Pricing and availability are confirmed directly by the GEP team. Choose your preferred model (Nest 600, 1200 or 3600), use case and quantity in our guided quote form to prepare an enquiry in your browser — nothing is submitted automatically.",
   },
 ];
 
@@ -146,7 +148,10 @@ export default function Home() {
               </span>
               <span className="hero-title__line">
                 <motion.span {...headlineWord(2)}>with</motion.span>{" "}
-                <motion.span className="hero-title__accent" {...headlineWord(3)}>
+                <motion.span
+                  className="hero-title__accent"
+                  {...headlineWord(3)}
+                >
                   you.
                 </motion.span>
               </span>
@@ -158,7 +163,10 @@ export default function Home() {
               idea takes you.
             </p>
             <div className="hero-actions">
-              <button className="sales-button" onClick={() => openQuote()}>
+              <button
+                className="sales-button"
+                onClick={() => openQuote({ product: "GEP Nest 600" })}
+              >
                 Find your power <ArrowUpRight size={20} />
               </button>
               <Link className="sales-button secondary" href="/gep-nest-600">
@@ -166,13 +174,14 @@ export default function Home() {
               </Link>
             </div>
             <div className="hero-assurance">
-              <Sun size={17} />
+              <Sun size={18} />
               SOLAR POWERED <span />
-              NO FIXED INSTALLATION
+              NO FIXED INSTALLATION <span />
+              DEPLOY IN &lt;10 MIN
             </div>
           </motion.div>
           <a className="hero-scroll sales-mono" href="#why-nest">
-            SCROLL TO DISCOVER <ArrowDown size={14} />
+            SCROLL TO DISCOVER <ArrowDown size={15} />
           </a>
         </div>
         <ProductShowcase
@@ -190,8 +199,8 @@ export default function Home() {
         <div>
           {[0, 1].map(n => (
             <span key={n} aria-hidden={n === 1}>
-              POWER YOUR POP-UP <i>+</i> TAKE CHARGING FURTHER <i>+</i> GO
-              BEYOND THE SOCKET <i>+</i>
+              GEP NEST 600 FLAGSHIP <i>+</i> NEST 1200 SOLAR TRACKER <i>+</i>{" "}
+              NEST 3600 SOLAR SHELTER <i>+</i> GO BEYOND THE SOCKET <i>+</i>
             </span>
           ))}
         </div>
@@ -250,6 +259,7 @@ export default function Home() {
         </div>
       </section>
       <PowerFlow />
+      <PowerCalculator />
       <section className="sales-feature-section">
         <div className="sales-wrap feature-layout">
           <div>
@@ -292,14 +302,14 @@ export default function Home() {
                   }}
                 >
                   <span className="sales-mono">0{i + 1}</span>
-                  <Icon size={21} />
+                  <Icon size={22} />
                   {label}
-                  <ArrowUpRight size={18} />
+                  <ArrowUpRight size={19} />
                 </button>
               ))}
             </div>
             <Link className="feature-detail-link" href="/gep-nest-600">
-              Explore all specifications <ArrowRight size={17} />
+              Explore all specifications <ArrowRight size={18} />
             </Link>
           </div>
           <div
@@ -316,7 +326,7 @@ export default function Home() {
                 exit={{ opacity: reduced ? 1 : 0 }}
                 transition={{ duration: reduced ? 0 : 0.25 }}
               >
-                <active.Icon size={35} strokeWidth={1.3} />
+                <active.Icon size={38} strokeWidth={1.4} />
                 <h3>{active.title}</h3>
                 <p>{active.copy}</p>
                 <div className="feature-metric">
@@ -329,6 +339,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <ProductLineup />
       <UseCasesSection />
       <section className="sales-deploy sales-wrap">
         <motion.div {...reveal} className="sales-section-heading">
@@ -368,14 +379,14 @@ export default function Home() {
               key={title}
             >
               <span>0{i + 1}</span>
-              <MoveUpRight size={26} />
+              <MoveUpRight size={28} />
               <h3>{title}</h3>
               <p>{text}</p>
             </motion.article>
           ))}
         </div>
         <Link className="sales-inline-link" href="/gep-nest-600">
-          Get to know the details <ArrowRight size={17} />
+          Get to know the details <ArrowRight size={18} />
         </Link>
       </section>
       <section className="sales-faq sales-wrap">
@@ -389,7 +400,7 @@ export default function Home() {
             before you go.
           </h2>
           <Link className="sales-inline-link" href="/contact">
-            Talk to a real person <ArrowUpRight size={17} />
+            Talk to a real person <ArrowUpRight size={18} />
           </Link>
         </div>
         <div>
@@ -401,7 +412,7 @@ export default function Home() {
                 onClick={() => setFaqOpen(faqOpen === i ? null : i)}
               >
                 {q}
-                {faqOpen === i ? <Minus size={19} /> : <Plus size={19} />}
+                {faqOpen === i ? <Minus size={20} /> : <Plus size={20} />}
               </button>
               <div id={`faq-answer-${i}`} hidden={faqOpen !== i}>
                 <p>{a}</p>

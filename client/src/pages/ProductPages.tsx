@@ -3,17 +3,22 @@ import { motion } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowUpRight,
+  BatteryCharging,
   Download,
   ExternalLink,
   Monitor,
   Plus,
+  Sparkles,
   Speaker,
   Sun,
   Zap,
 } from "lucide-react";
 import { Link } from "wouter";
 import ImageGallery from "@/components/ImageGallery";
-import { useQuote } from "@/components/QuoteProvider";
+import CountUp from "@/components/CountUp";
+import PowerCalculator from "@/components/PowerCalculator";
+import ProductLineup from "@/components/ProductLineup";
+import { useQuote, type ProductId } from "@/components/QuoteProvider";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { assets } from "@/lib/assets";
 import { pageAssets } from "@/lib/pageAssets";
@@ -99,16 +104,22 @@ function useReveal() {
   };
 }
 
-function QuoteButton({ className = "" }: { className?: string }) {
+function QuoteButton({
+  className = "",
+  product = "GEP Nest 600",
+}: {
+  className?: string;
+  product?: ProductId;
+}) {
   const { openQuote } = useQuote();
 
   return (
     <button
       type="button"
       className={`sales-button ${className}`.trim()}
-      onClick={() => openQuote()}
+      onClick={() => openQuote({ product })}
     >
-      Request a quote <ArrowUpRight size={17} aria-hidden="true" />
+      Request a quote <ArrowUpRight size={18} aria-hidden="true" />
     </button>
   );
 }
@@ -206,7 +217,7 @@ function ProductDetails({
           <div className="sales-feature-grid">
             {featurePoints.map(({ Icon, title, copy }) => (
               <article key={title} className="sales-feature-card">
-                <Icon size={21} aria-hidden="true" />
+                <Icon size={24} aria-hidden="true" />
                 <h3>{title}</h3>
                 <p>{copy}</p>
               </article>
@@ -262,7 +273,7 @@ function ProductDetails({
               >
                 <span className="sales-mono">{meta}</span>
                 <strong>{label}</strong>
-                <Icon size={19} aria-hidden="true" />
+                <Icon size={20} aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -279,8 +290,8 @@ function ProductDetails({
             {faqOpen && (
               <p id="nest600-faq-answer">
                 Tell our team about your location, use case and power
-                requirements. We will help you understand whether GEP Nest 600
-                is the right fit.
+                requirements. We will help you understand whether GEP Nest 600,
+                Nest 1200 or Nest 3600 is the right fit.
               </p>
             )}
           </div>
@@ -319,6 +330,12 @@ export function Nest600Page() {
           className="sales-hero sales-wrap"
           aria-labelledby="nest600-title"
         >
+          <div className="product-hero-aura" aria-hidden="true">
+            <span className="product-hero-aura__grid" />
+            <span className="product-hero-aura__orb product-hero-aura__orb--green" />
+            <span className="product-hero-aura__orb product-hero-aura__orb--canopy" />
+          </div>
+
           <motion.div
             className="sales-hero-media"
             initial={{
@@ -333,16 +350,57 @@ export function Nest600Page() {
           >
             <div className="sales-product-stage">
               <span className="sales-stage-index sales-mono">
-                01 / NEST 600
+                01 / FLAGSHIP NEST 600
               </span>
-              <img
+              <span className="sales-stage-glow" aria-hidden="true" />
+              <span className="sales-stage-orbit" aria-hidden="true" />
+              <span
+                className="sales-stage-orbit sales-stage-orbit--inner"
+                aria-hidden="true"
+              />
+              <motion.img
                 className="sales-product-cutout"
                 src={salesAssets.productCutoutTight}
                 alt="GEP Nest 600 portable solar power station"
                 width="996"
                 height="906"
+                animate={
+                  reducedMotion
+                    ? undefined
+                    : {
+                        y: [0, -8, 0],
+                      }
+                }
+                transition={
+                  reducedMotion
+                    ? undefined
+                    : {
+                        duration: 5.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
               />
-              <span className="sales-stage-orbit" aria-hidden="true" />
+              <div
+                className="sales-stage-badge sales-stage-badge--solar"
+                aria-hidden="true"
+              >
+                <Sun size={17} />
+                <div>
+                  <strong>600 W</strong>
+                  <small>SOLAR ARRAY</small>
+                </div>
+              </div>
+              <div
+                className="sales-stage-badge sales-stage-badge--battery"
+                aria-hidden="true"
+              >
+                <BatteryCharging size={18} />
+                <div>
+                  <strong>1,200 Wh</strong>
+                  <small>STORAGE + AC/USB</small>
+                </div>
+              </div>
             </div>
             <div className="sales-gallery-shell">
               <p className="sales-mono">FIELD VIEWS</p>
@@ -351,7 +409,10 @@ export function Nest600Page() {
           </motion.div>
 
           <motion.div {...reveal} className="sales-hero-copy">
-            <span className="sales-eyebrow">PORTABLE SOLAR POWER</span>
+            <span className="sales-eyebrow sales-eyebrow--pill">
+              <Sparkles size={13} aria-hidden="true" /> PORTABLE SOLAR POWER ·
+              FLAGSHIP
+            </span>
             <h1 id="nest600-title">GEP Nest 600</h1>
             <p className="sales-hero-intro">
               Independent solar power, storage and device charging — designed to
@@ -368,15 +429,22 @@ export function Nest600Page() {
             >
               <div>
                 <dt>Solar power</dt>
-                <dd>600W</dd>
+                <dd>
+                  <CountUp value={600} />W
+                </dd>
               </div>
               <div>
                 <dt>Battery</dt>
-                <dd>1200Wh</dd>
+                <dd>
+                  <CountUp value={1200} />
+                  Wh
+                </dd>
               </div>
               <div>
                 <dt>Setup</dt>
-                <dd>&lt;10 min</dd>
+                <dd>
+                  <CountUp value={10} prefix="<" /> min
+                </dd>
               </div>
             </dl>
 
@@ -388,7 +456,7 @@ export function Nest600Page() {
                 onClick={showSpecifications}
               >
                 View specifications{" "}
-                <ArrowDownRight size={17} aria-hidden="true" />
+                <ArrowDownRight size={18} aria-hidden="true" />
               </a>
             </div>
             <p className="sales-availability-note sales-mono">
@@ -402,7 +470,7 @@ export function Nest600Page() {
             <span>
               <strong>GEP Nest 600</strong>
               <span className="sales-bar-detail">
-                Portable solar power station
+                Portable solar power station · 600 W / 1,200 Wh
               </span>
             </span>
             <div>
@@ -415,6 +483,10 @@ export function Nest600Page() {
         </div>
 
         <ProductDetails activeTab={activeTab} onChange={setActiveTab} />
+
+        <PowerCalculator />
+
+        <ProductLineup currentProduct="GEP Nest 600" />
 
         <motion.section {...reveal} className="sales-cta-band">
           <div className="sales-wrap">
@@ -444,16 +516,25 @@ export function SolarStationsPage() {
           className="sales-catalog-hero sales-wrap"
           aria-labelledby="solar-stations-title"
         >
+          <div className="product-hero-aura" aria-hidden="true">
+            <span className="product-hero-aura__grid" />
+            <span className="product-hero-aura__orb product-hero-aura__orb--green" />
+            <span className="product-hero-aura__orb product-hero-aura__orb--canopy" />
+          </div>
+
           <motion.div {...reveal} className="sales-catalog-heading">
-            <span className="sales-eyebrow">PRODUCT CATALOGUE / 01</span>
+            <span className="sales-eyebrow">PRODUCT CATALOGUE / SOLAR LINEUP</span>
             <h1 id="solar-stations-title">Solar power stations</h1>
             <p>
               Portable energy hardware, made to create more useful power points
-              in the real world.
+              in the real world — from our flagship wheeled Nest 600 to our
+              towable Nest 1200 and unfolding Nest 3600 shelter.
             </p>
             <nav aria-label="Shop navigation" className="sales-catalog-nav">
               <Link href="/">Home</Link>
               <Link href={productRoute}>GEP Nest 600</Link>
+              <Link href="/gep-nest-1200">GEP Nest 1200</Link>
+              <Link href="/gep-nest-3600">GEP Nest 3600</Link>
               <Link href="/applications">Applications</Link>
             </nav>
           </motion.div>
@@ -468,7 +549,8 @@ export function SolarStationsPage() {
               className="sales-catalog-image"
               aria-label="Explore GEP Nest 600"
             >
-              <span className="sales-mono">GEP / 600</span>
+              <span className="sales-mono">01 / FLAGSHIP · GEP NEST 600</span>
+              <span className="sales-stage-glow" aria-hidden="true" />
               <img
                 src={salesAssets.productCutoutTight}
                 alt="GEP Nest 600 portable solar power station"
@@ -477,18 +559,24 @@ export function SolarStationsPage() {
               />
             </Link>
             <div className="sales-catalog-copy">
-              <span className="sales-eyebrow">SOLAR POWER STATION</span>
+              <span className="sales-eyebrow">READY FOR DEPLOYMENT</span>
               <h2>GEP Nest 600</h2>
               <p>
-                A portable, solar-powered smart energy unit that unites
-                charging, storage and shelter.
+                A portable, solar-powered smart energy unit that unites 600 W
+                solar generation, 1,200 Wh storage, multi-port charging, a 17″
+                display and shelter.
               </p>
-              <Link href={productRoute} className="sales-button secondary">
-                Explore product <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
+              <div className="sales-hero-actions">
+                <QuoteButton />
+                <Link href={productRoute} className="sales-button secondary">
+                  Explore product <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </motion.article>
         </section>
+
+        <ProductLineup />
       </main>
     </div>
   );
