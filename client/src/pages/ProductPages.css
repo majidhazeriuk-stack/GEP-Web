@@ -70,7 +70,7 @@
   gap: 11px;
   min-height: 50px;
   padding: 13px 19px;
-  color: #181a17;
+  color: var(--on-accent);
   background: var(--accent);
   border: 1px solid var(--accent);
   border-radius: 0;
@@ -88,8 +88,8 @@
 }
 
 :is(.sales-product, .sales-catalog) .sales-button:hover {
-  color: #181a17;
-  background: #ff714e;
+  color: var(--on-accent);
+  background: #872b25;
   transform: translateY(-2px);
 }
 
@@ -408,7 +408,7 @@
 .sales-product .sales-button.compact {
   min-height: 35px;
   padding: 8px 11px;
-  color: #20221f;
+  color: var(--on-accent);
   font-size: 11px;
 }
 

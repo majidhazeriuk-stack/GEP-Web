@@ -338,8 +338,8 @@
 }
 
 .power-calc__meter.is-over .power-calc__bar-fill {
-  background: linear-gradient(90deg, #ed4d29 0%, #ffb09c 100%);
-  box-shadow: 0 0 16px rgba(237, 77, 41, 0.55);
+  background: linear-gradient(90deg, #a3362d 0%, #d99a8a 100%);
+  box-shadow: 0 0 16px rgba(163, 54, 45, 0.55);
 }
 
 .power-calc__bar-labels {

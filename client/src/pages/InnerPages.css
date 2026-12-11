@@ -341,7 +341,7 @@
   left: -8%;
   width: clamp(180px, 20vw, 320px);
   aspect-ratio: 1;
-  background: radial-gradient(circle, #af01003d, transparent 72%);
+  background: radial-gradient(circle, #a3362d3d, transparent 72%);
   animation: page-orb-float 19s ease-in-out infinite;
 }
 

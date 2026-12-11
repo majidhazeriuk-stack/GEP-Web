@@ -448,14 +448,14 @@
 
 .quote-dialog__button--primary {
   color: #fffdf8;
-  background: var(--accent, #af0100);
-  border-color: var(--accent, #af0100);
+  background: var(--accent, #a3362d);
+  border-color: var(--accent, #a3362d);
 }
 
 .quote-dialog__button--primary:hover {
   color: #fffdf8;
-  background: #d11917;
-  border-color: #d11917;
+  background: #872b25;
+  border-color: #872b25;
 }
 
 .quote-dialog__button--secondary {

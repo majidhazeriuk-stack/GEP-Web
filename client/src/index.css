@@ -16,7 +16,7 @@
   --color-muted-foreground: var(--muted-ink);
   --color-accent: #fbe9e8;
   --color-accent-foreground: var(--ink);
-  --color-destructive: #af0100;
+  --color-destructive: #a3362d;
   --color-border: var(--line);
   --color-input: var(--line);
   --color-ring: var(--accent);
@@ -26,7 +26,8 @@
   --radius-xl: 20px;
 }
 :root {
-  --accent: #af0100;
+  --accent: #a3362d;
+  --on-accent: #fffdf8;
   --green: #00712f;
   --green-bright: #8fc6a0;
   --green-soft: #e6f0e9;
@@ -155,9 +156,13 @@ article[id] {
     background 0.2s,
     transform 0.3s var(--motion-ease);
 }
+.sales-button:not(.secondary),
+.primary-button {
+  color: var(--on-accent);
+}
 .sales-button:hover,
 .primary-button:hover {
-  background: #ed4d29;
+  background: #872b25;
   transform: translateY(-2px);
 }
 .sales-button.secondary,
@@ -442,7 +447,7 @@ article[id] {
 .enquiry-check {
   width: 45px;
   height: 45px;
-  background: #af01001a;
+  background: #a3362d1a;
   color: var(--accent);
   border-radius: 50%;
   display: grid;

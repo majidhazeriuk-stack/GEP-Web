@@ -18,7 +18,6 @@ import { useQuote } from "@/components/QuoteProvider";
 import UseCasesSection from "@/components/UseCasesSection";
 import ProductShowcase from "@/components/ProductShowcase";
 import PowerFlow from "@/components/PowerFlow";
-import PowerCalculator from "@/components/PowerCalculator";
 import ProductLineup from "@/components/ProductLineup";
 import CountUp from "@/components/CountUp";
 import "./SalesHome.css";
@@ -259,7 +258,6 @@ export default function Home() {
         </div>
       </section>
       <PowerFlow />
-      <PowerCalculator />
       <section className="sales-feature-section">
         <div className="sales-wrap feature-layout">
           <div>
